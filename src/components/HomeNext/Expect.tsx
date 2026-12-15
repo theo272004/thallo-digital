@@ -17,6 +17,9 @@ import Draw from './Draw';
  * All six are the same grey card with white pieces on it. The first and last
  * were a wide photograph with the logos wired to a hub and an olive panel with
  * a climbing line; both read as stock AI art (15 December) and went.
+ *
+ * Each keeps one slow movement going, in the manner of the microphone's: the
+ * `hn-` classes, in styles/home-next.css.
  */
 const Isotipo = ({ className = '' }: { className?: string }) => (
   <img
@@ -28,6 +31,9 @@ const Isotipo = ({ className = '' }: { className?: string }) => (
 );
 
 const at = (i: number) => ({ '--i': i }) as React.CSSProperties;
+
+/* Where in its loop a movement starts, in seconds. */
+const from = (s: number) => ({ animationDelay: `${s}s` });
 
 /* ── 1 · Three assistants answering, each with your name in the answer ────── */
 const ANSWERS = [
@@ -47,13 +53,13 @@ function ArtRecommended() {
           <span className="flex h-12 flex-1 items-center gap-2 rounded-2xl rounded-tl-md border border-gray-200 bg-white px-3.5">
             <span className="h-1.5 rounded-full bg-gray-200" style={{ width: before }} />
             <span
-              className="flex h-7 items-center gap-2 rounded-full bg-[#39471D] px-2.5"
-              style={{ width: name }}
+              className="hn-beat flex h-7 items-center gap-2 rounded-full bg-[#39471D] px-2.5"
+              style={{ width: name, ...from(i * 1.6) }}
             >
               <Isotipo className="h-3.5 w-3.5 shrink-0" />
               <span className="h-1.5 flex-1 rounded-full bg-white" />
             </span>
-            <span className="h-1.5 flex-1 rounded-full bg-gray-200" />
+            <span className="hn-line h-1.5 flex-1 rounded-full bg-gray-200" style={from(i * -1.1)} />
           </span>
         </div>
       ))}
@@ -67,14 +73,19 @@ function ArtFound() {
     <Draw className="mx-auto flex h-full w-full max-w-[18rem] flex-col justify-center gap-2.5">
       <div className="flex h-11 items-center gap-3 rounded-full border border-gray-200 bg-white px-4">
         <Search className="h-4 w-4 shrink-0 text-[#39471D]" strokeWidth={2.25} />
-        <span data-bar className="h-1.5 w-3/5 rounded-full bg-gray-400" />
-      </div>
-      <div data-in style={at(5)} className="flex items-center gap-3 rounded-2xl bg-[#39471D] p-3.5">
-        <Isotipo className="h-5 w-5 shrink-0" />
-        <span className="flex flex-1 flex-col gap-2">
-          <span className="h-1.5 w-4/5 rounded-full bg-white" />
-          <span className="h-1.5 w-1/2 rounded-full bg-white/50" />
+        <span data-bar className="flex h-1.5 w-3/5">
+          <span className="hn-type w-full rounded-full bg-gray-400" />
         </span>
+      </div>
+      <div data-in style={at(5)}>
+        {/* Answers the query: it rises as the line above finishes typing. */}
+        <div className="hn-rise flex items-center gap-3 rounded-2xl bg-[#39471D] p-3.5">
+          <Isotipo className="h-5 w-5 shrink-0" />
+          <span className="flex flex-1 flex-col gap-2">
+            <span className="h-1.5 w-4/5 rounded-full bg-white" />
+            <span className="h-1.5 w-1/2 rounded-full bg-white/50" />
+          </span>
+        </div>
       </div>
       {[70, 55].map((w, i) => (
         <div key={w} data-in style={at(7 + i)} className="flex items-center gap-3 px-3.5 py-1.5">
@@ -113,14 +124,14 @@ function ArtExpert() {
 function ArtCited() {
   return (
     <Draw className="relative mx-auto flex h-full w-full max-w-[18rem] items-center justify-center">
-      <div className="absolute h-[9.5rem] w-[70%] translate-x-5 translate-y-1 rotate-[5deg] rounded-2xl border border-gray-200 bg-white" />
+      <div className="hn-tilt absolute h-[9.5rem] w-[70%] translate-x-5 translate-y-1 rotate-[5deg] rounded-2xl border border-gray-200 bg-white" />
       <div className="relative flex w-[78%] flex-col gap-2.5 rounded-2xl border border-gray-200 bg-white p-5 shadow-[0_14px_30px_-18px_rgba(23,26,16,0.35)]">
         <span className="mb-1 h-2.5 w-3/4 rounded-full bg-gray-900" />
         <span data-bar style={at(0)} className="h-1.5 w-full rounded-full bg-gray-200" />
         <span data-bar style={at(1)} className="h-1.5 w-5/6 rounded-full bg-gray-200" />
         <span data-in style={at(5)} className="-mx-2 my-0.5 flex items-center gap-2.5 rounded-lg bg-[#39471D] px-3 py-2.5">
           <Isotipo className="h-4 w-4 shrink-0" />
-          <span className="h-1.5 w-3/4 rounded-full bg-white" />
+          <span className="hn-line h-1.5 w-3/4 rounded-full bg-white" />
         </span>
         <span data-bar style={at(3)} className="h-1.5 w-full rounded-full bg-gray-200" />
         <span data-bar style={at(4)} className="h-1.5 w-2/3 rounded-full bg-gray-200" />
@@ -135,11 +146,11 @@ function ArtWarmer() {
     <Draw className="mx-auto flex h-full w-full max-w-[18rem] flex-col justify-center gap-3">
       <span data-in style={at(0)} className="flex w-[78%] flex-col gap-2 rounded-2xl rounded-bl-md border border-gray-200 bg-white p-4">
         <span className="h-1.5 w-full rounded-full bg-gray-300" />
-        <span className="h-1.5 w-2/3 rounded-full bg-gray-300" />
+        <span className="hn-line h-1.5 w-2/3 rounded-full bg-gray-300" style={from(-1.6)} />
       </span>
       <span data-in style={at(4)} className="flex w-[72%] flex-col gap-2 self-end rounded-2xl rounded-br-md bg-[#39471D] p-4">
         <span className="h-1.5 w-full rounded-full bg-white" />
-        <span className="h-1.5 w-1/2 rounded-full bg-white/50" />
+        <span className="hn-line h-1.5 w-1/2 rounded-full bg-white/50" />
       </span>
       <span data-in style={at(8)} className="flex w-fit items-center gap-1.5 rounded-2xl rounded-bl-md border border-gray-200 bg-white px-4 py-3.5">
         {[0, 1, 2].map((i) => (
@@ -161,7 +172,7 @@ function ArtProgress() {
         <div className="mb-4 flex items-center justify-between">
           <span className="h-2.5 w-2/5 rounded-full bg-gray-900" />
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#39471D] text-white">
-            <TrendingUp className="h-4 w-4" strokeWidth={2} />
+            <TrendingUp className="hn-nudge h-4 w-4" strokeWidth={2} />
           </span>
         </div>
         <div className="flex flex-col gap-3">
@@ -172,7 +183,7 @@ function ArtProgress() {
                 {Array.from({ length: SEGMENTS }, (_, i) => (
                   <span key={i} className="flex-1 overflow-hidden rounded-[3px] bg-gray-200">
                     {i < filled && (
-                      <span data-bar style={at(m * 4 + i * 0.7)} className="block h-full bg-[#39471D]" />
+                      <span data-bar style={{ ...at(m * 4 + i * 0.7), ...from((m + i) * 0.22) }} className="hn-tick block h-full bg-[#39471D]" />
                     )}
                   </span>
                 ))}

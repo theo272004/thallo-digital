@@ -39,7 +39,7 @@ export default function Hero() {
           className="mb-8 max-w-[30ch] text-gray-900 text-balance"
           /* Larger than the current hero's 4.6rem on paper: this face is
              narrower, so it takes about the same width. */
-          style={{ fontSize: 'clamp(2.4rem, 5.6vw, 5.5rem)', lineHeight: '1.06', letterSpacing: '-0.025em' }}
+          style={{ fontSize: 'clamp(2.75rem, 5.6vw, 5.5rem)', lineHeight: '1.06', letterSpacing: '-0.025em' }}
           html={
             '<span class="block">Build Authority That Helps</span> ' +
             '<span class="mt-1 block italic text-[#39471D]">The Right Customers Choose You.</span>'
