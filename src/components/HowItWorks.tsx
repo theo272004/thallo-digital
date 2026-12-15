@@ -68,6 +68,7 @@ export default function HowItWorks({
   id = 'approach',
   compact = false,
   cta,
+  branchTo = 'step',
 }: {
   heading?: string;
   /** Left out entirely when null: the 1 November home has no paragraph here. */
@@ -80,6 +81,9 @@ export default function HowItWorks({
   compact?: boolean;
   /** A button under the steps. Neither the live home nor the archive has one. */
   cta?: React.ReactNode;
+  /** Compact only. Where the last bloom lands: level with the last circle, or
+   *  carried on to the foot of the column beside it. */
+  branchTo?: 'step' | 'column';
 } = {}) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -103,6 +107,7 @@ export default function HowItWorks({
   const circleRefs = useRef<(HTMLDivElement | null)[]>([]);
   const lineRef    = useRef<HTMLDivElement>(null);
   const branchRef  = useRef<HTMLDivElement>(null);
+  const columnRef  = useRef<HTMLDivElement>(null);
 
   /* Compact: the branch box ends exactly at the 04 circle, so the last
      bloom sits level with it (Cami, 3 November: "que termine donde dice 04,
@@ -116,7 +121,10 @@ export default function HowItWorks({
     const fit = () => {
       const top = box.getBoundingClientRect().top;
       const c = lastCircle.getBoundingClientRect();
-      const bottom = c.top + c.height / 2 + 16; // the circle's lower edge
+      const bottom =
+        branchTo === 'column' && columnRef.current
+          ? columnRef.current.getBoundingClientRect().bottom
+          : c.top + c.height / 2 + 16; // the circle's lower edge
       const next = `${Math.round(Math.max(bottom - top, 320))}px`;
       /* Only when it changed: a ScrollTrigger refresh re-measures every
          trigger on the page, too costly to run on each resize tick. */
@@ -135,7 +143,7 @@ export default function HowItWorks({
       ro.disconnect();
       window.removeEventListener('resize', refit);
     };
-  }, [compact]);
+  }, [compact, branchTo]);
 
   /* Phones have no branch, so the steps say "you are here" another way: as
      the middle of a step crosses the middle of the screen, its button turns
@@ -352,6 +360,7 @@ export default function HowItWorks({
             section — left-aligned copy hugging one edge read as a leftover of a
             two-column layout that isn't there. Centred, it stands on its own. */}
         <div
+          ref={columnRef}
           className={`flex flex-col ${
             compact ? 'gap-10 2xl:gap-12' : 'gap-14 2xl:gap-20'
           } lg:pt-[5.5rem] text-center lg:text-left`}

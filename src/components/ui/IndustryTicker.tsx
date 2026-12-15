@@ -70,7 +70,17 @@ const HALVES = [
   { key: 'b', hidden: true },
 ];
 
-export default function IndustryTicker() {
+export default function IndustryTicker({
+  names,
+  width = 420,
+}: {
+  /** Other words for the same five categories, in the same order. */
+  names?: string[];
+  /** The pill's width in px. One set of names has to stay wider than this, or
+   *  the loop shows its seam. */
+  width?: number;
+} = {}) {
+  const items = ITEMS.map((item, i) => ({ ...item, title: names?.[i] ?? item.title }));
   return (
     <div className="flex justify-center">
       <style>{`
@@ -128,7 +138,7 @@ export default function IndustryTicker() {
       <div
         className="industry-ticker-shell"
         style={{
-          width: '420px',
+          width: `${width}px`,
           maxWidth: '100%',
           height: '52px',
           background: '#ffffff',
@@ -156,7 +166,7 @@ export default function IndustryTicker() {
               aria-hidden={half.hidden || undefined}
               inert={half.hidden}
             >
-              {ITEMS.map((item) => (
+              {items.map((item) => (
                 <React.Fragment key={item.title}>
                   <div
                     className="industry-ticker-item"

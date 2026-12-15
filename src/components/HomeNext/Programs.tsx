@@ -8,8 +8,8 @@ import Cta from './Cta';
 import type { ProgramId } from './ContactForm';
 
 /**
- * The three programs on the plan cards from /services/, the integrated one on
- * that page's olive card with the flower in its corner, and the guarantee.
+ * The three programs on the plan cards from /services/, kept low and wide; then
+ * the integrated one on a photograph, beside the guarantee.
  *
  * Each button scrolls to the form with its program already chosen.
  */
@@ -77,18 +77,20 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
             line up across the three. `data-reveal` is on the wrapper and the
             hover lift on the card inside: on one element GSAP's transform
             would pin the card. */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] lg:gap-y-0">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] lg:gap-x-4 lg:gap-y-0">
           {PROGRAMS.map((p) => (
             <div key={p.id} data-reveal className="lg:row-span-5 lg:grid lg:grid-rows-subgrid">
-              <article className="lift flex flex-col rounded-3xl border border-gray-200 bg-white p-8 shadow-[0_6px_20px_-8px_rgba(23,26,16,0.14)] transition-all duration-300 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-0">
-                <h3 className="mb-2 text-2xl tracking-tight text-gray-900">{p.title}</h3>
-                <p className="mb-4 text-base font-semibold leading-snug text-[#39471D] text-balance!">{p.tagline}</p>
-                <p className="border-b border-gray-200/70 pb-6 text-base font-medium leading-relaxed text-gray-500">
+              <article className="lift flex flex-col rounded-3xl border border-gray-200 bg-white p-7 shadow-[0_6px_20px_-8px_rgba(23,26,16,0.14)] transition-all duration-300 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-0">
+                <h3 className="mb-1.5 text-2xl tracking-tight text-gray-900">{p.title}</h3>
+                <p className="mb-3 text-base font-semibold leading-snug tracking-tight text-[#39471D] text-balance!">
+                  {p.tagline}
+                </p>
+                <p className="border-b border-gray-200/70 pb-5 text-base font-medium leading-relaxed text-gray-500">
                   {p.desc}
                 </p>
-                <div className="pt-6">
-                  <p className="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-gray-500">What&rsquo;s Included</p>
-                  <ul className="flex flex-col gap-3">
+                <div className="pt-5">
+                  <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-gray-500">What&rsquo;s Included</p>
+                  <ul className="flex flex-col gap-2">
                     {p.items.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-base font-medium leading-snug text-gray-700">
                         <svg
@@ -110,7 +112,7 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
                     ))}
                   </ul>
                 </div>
-                <Cta href="#contact" look="outline" onClick={() => onStart(p.id)} className="mt-8 w-full">
+                <Cta href="#contact" look="outline" onClick={() => onStart(p.id)} className="mt-6 w-full">
                   Start With This Program
                 </Cta>
               </article>
@@ -118,48 +120,67 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
           ))}
         </div>
 
-        {/* ── The three together ─────────────────────────────────────────── */}
-        <div
-          data-reveal
-          className="relative mt-5 flex flex-col items-start gap-8 overflow-hidden rounded-3xl bg-[#39471D] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16"
-        >
-          <img
-            loading="lazy"
-            decoding="async"
-            src={`${BASE}/isotipo.png`}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-40 w-[26rem] rotate-[18deg] select-none opacity-[0.08]"
-            style={{ filter: 'brightness(0) invert(1)' }}
-          />
-          <div className="relative max-w-[62ch]">
-            <h3 className="mb-3 text-2xl tracking-tight text-white">Looking for full-funnel authority?</h3>
-            <p className="text-base font-medium leading-relaxed text-[#CBD0AC]">
-              Ask about <strong className="font-semibold text-white">The Authority Engine</strong>, our integrated
-              program that combines SEO&nbsp;&amp;&nbsp;AEO, Expert Voice, and External&nbsp;Signals.
-            </p>
+        {/* ── The three together, and the guarantee ──────────────────────
+            Side by side and the same height, instead of one under the other. */}
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:mt-4 lg:grid-cols-[1.55fr_1fr] lg:gap-4">
+          <div data-reveal className="flex">
+            <div className="relative isolate flex w-full flex-col overflow-hidden rounded-3xl bg-[#171A10] p-7 sm:p-10">
+              <img
+                loading="lazy"
+                decoding="async"
+                src={`${BASE}/results-bg.webp`}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-20 h-full w-full select-none object-cover object-[50%_60%]"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 -z-10"
+                style={{
+                  background:
+                    'linear-gradient(to right, rgba(23,26,16,.94) 0%, rgba(23,26,16,.8) 45%, rgba(23,26,16,.2) 100%)',
+                }}
+              />
+              {/* The three programs adding up to one: the sentence, drawn. */}
+              <div aria-hidden="true" className="mb-8 flex flex-wrap items-center gap-2 sm:gap-2.5">
+                {PROGRAMS.map((p, i) => (
+                  <React.Fragment key={p.id}>
+                    {i > 0 && <span className="text-sm font-medium text-white/60">+</span>}
+                    <span className="rounded-full border border-white/25 bg-[#171A10]/50 px-3.5 py-1.5 text-sm font-semibold text-white">
+                      {p.title}
+                    </span>
+                  </React.Fragment>
+                ))}
+              </div>
+              <h3 className="mb-3 text-2xl tracking-tight text-white">Looking for full-funnel authority?</h3>
+              <p className="mb-8 max-w-[46ch] text-base font-medium leading-relaxed text-white/80">
+                Ask about <strong className="font-semibold text-white">The Authority Engine</strong>, our integrated
+                program that combines SEO&nbsp;&amp;&nbsp;AEO, Expert Voice, and External&nbsp;Signals.
+              </p>
+              <Cta
+                href="#contact"
+                look="white"
+                onClick={() => onStart('authority-engine')}
+                className="mt-auto w-full px-3! sm:w-auto sm:self-start sm:px-6!"
+              >
+                I&rsquo;m Interested in the Full Engine
+              </Cta>
+            </div>
           </div>
-          <Cta
-            href="#contact"
-            look="white"
-            onClick={() => onStart('authority-engine')}
-            className="relative w-full shrink-0 px-3! sm:w-auto sm:px-6!"
-          >
-            I&rsquo;m Interested in the Full Engine
-          </Cta>
-        </div>
 
-        {/* ── The guarantee ──────────────────────────────────────────────── */}
-        <div data-reveal className="mx-auto mt-16 flex max-w-[46rem] flex-col items-center text-center">
-          <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#39471D] text-white">
-            <ShieldCheck className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
-          </span>
-          <h3 className="mb-4 text-2xl tracking-tight text-gray-900">Our 30-Day Walk-Away Guarantee</h3>
-          <p className="text-base font-medium leading-relaxed text-gray-500">
-            Our programs require a 3-month minimum commitment because authority takes time to build. But if after your
-            first 30 days you don&rsquo;t feel we&rsquo;ve truly captured your expertise, you can end the engagement, no
-            questions asked. Either way, you keep everything we&nbsp;create.
-          </p>
+          <div data-reveal className="flex">
+            <div className="flex w-full flex-col rounded-3xl border border-gray-200 bg-white p-7 shadow-[0_6px_20px_-8px_rgba(23,26,16,0.14)] sm:p-10">
+              <span className="mb-auto flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#39471D] text-white">
+                <ShieldCheck className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+              </span>
+              <h3 className="mb-3 mt-8 text-2xl tracking-tight text-gray-900">Our 30-Day Walk-Away Guarantee</h3>
+              <p className="text-base font-medium leading-relaxed text-gray-500">
+                Our programs require a 3-month minimum commitment because authority takes time to build. But if after
+                your first 30 days you don&rsquo;t feel we&rsquo;ve truly captured your expertise, you can end the
+                engagement, no questions asked. Either way, you keep everything we&nbsp;create.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -2,12 +2,13 @@
 
 import React from 'react';
 import ArrowUpRight from '@/components/ui/ArrowUpRight';
+import IndustryTicker from '@/components/ui/IndustryTicker';
 import BackgroundGrid from '@/components/Hero/BackgroundGrid';
 import { SplitReveal, Magnetic, scrollToEl } from '@/components/motion';
 
 /**
  * The current hero (HomeHero) with the new lede, the new pair of buttons and
- * the row of industries under them. Centred, as the Loom asked.
+ * the industries going by in the site's own ticker. Centred, as the Loom asked.
  *
  * Both buttons are meant for pages that do not exist yet. Until they do, each
  * goes to the section of this page that covers the same thing.
@@ -32,9 +33,10 @@ export default function Hero() {
           as="h1"
           scroll={false}
           fade={false}
-          className="mb-8 max-w-[26ch] text-gray-900 text-balance"
-          /* A step under the current hero's 4.6rem, and a weight lighter. */
-          style={{ fontSize: 'clamp(2.25rem, 4.5vw, 4.15rem)', lineHeight: '1.1', letterSpacing: '-0.03em' }}
+          className="mb-8 max-w-[30ch] text-gray-900 text-balance"
+          /* Larger than the current hero's 4.6rem on paper: this face is
+             narrower, so it takes about the same width. */
+          style={{ fontSize: 'clamp(2.4rem, 5.6vw, 5.5rem)', lineHeight: '1.06', letterSpacing: '-0.025em' }}
           html={
             '<span class="block">Build Authority That Helps</span> ' +
             '<span class="mt-1 block italic text-[#39471D]">The Right Customers Choose You.</span>'
@@ -67,18 +69,9 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-          <p className="text-sm font-medium text-gray-500">Built for companies in</p>
-          <ul className="flex flex-wrap justify-center gap-2">
-            {INDUSTRIES.map((name) => (
-              <li
-                key={name}
-                className="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-gray-800"
-              >
-                {name}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-14 w-full">
+          <p className="mb-4 text-sm font-medium text-gray-500">Built for companies in</p>
+          <IndustryTicker names={INDUSTRIES} width={640} />
         </div>
       </div>
     </section>

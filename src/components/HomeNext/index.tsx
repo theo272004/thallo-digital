@@ -24,12 +24,12 @@ import '@/styles/home-next.css';
  * The copy is the approved draft's, word for word and in its order; the look is
  * the site's own. Each section is one the site already has, with new words:
  *
- *   hero            the current hero, centred
+ *   hero            the current hero, centred, with the industries ticker
  *   why Thallo      the playbook's two panels (PlaybookContrast)
  *   how it works    the branch (HowItWorks), three steps
- *   programs        the plan cards from /services/
- *   report stripe   the scan's photograph
- *   what to expect  the icon cards from Show Buyers
+ *   programs        the plan cards from /services/, the engine's photograph
+ *   report          the visibility console (ResultsDashboard)
+ *   what to expect  drawings in the manner of EngagementSteps
  *   insights        the blog section, fed by WordPress
  *   contact         the closing photograph panel (AuditCTA)
  *   questions       the accordion (HomeFaq)
@@ -77,7 +77,7 @@ const FAQS = [
   },
 ];
 
-export default function HomeNext({ serif = false }: { serif?: boolean }) {
+export default function HomeNext() {
   useRevealBatch('home-next');
 
   /* A program card's button carries its program into the form's dropdown. */
@@ -88,9 +88,9 @@ export default function HomeNext({ serif = false }: { serif?: boolean }) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="home-next-page flex min-h-screen flex-col bg-white">
       <Navbar />
-      <main className={`home-next flex-grow ${serif ? 'home-next--serif' : ''}`}>
+      <main className="home-next flex-grow">
         <Hero />
         <Comparison />
         <HowItWorks
@@ -99,6 +99,7 @@ export default function HomeNext({ serif = false }: { serif?: boolean }) {
           intro="Your team brings the expertise, and we take care of everything else, from research and writing to optimization and distribution."
           steps={STEPS}
           compact
+          branchTo="column"
           cta={<Cta href="#contact">I&rsquo;m Ready for My First Interview</Cta>}
         />
         <Programs onStart={startWith} />

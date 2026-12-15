@@ -1,12 +1,3 @@
-import type { Metadata } from 'next';
-import HomeNext from '@/components/HomeNext';
-
-/** The same page with its headings in Instrument Serif, to compare. */
-export const metadata: Metadata = {
-  title: 'Home under review, serif',
-  robots: { index: false, follow: false },
-};
-
-export default function HomeNextSerifPage() {
-  return <HomeNext serif />;
-}
+/* Where the serif version was first shown. It was the one chosen (15 December),
+   so both addresses now open the same page. */
+export { default, metadata } from '../page';

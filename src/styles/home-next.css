@@ -1,31 +1,114 @@
-/* Headings on /home-next/ only.
+/* /home-next/ only. Set here once rather than on each heading or section, so
+   the pieces shared with the live home (the navbar, the branch, the blog, the
+   questions) follow the page they are on and nothing about the live home
+   changes. */
 
-   The Loom of 9 December asked for something more delicate than the extrabold
-   of the current home: lighter, or a little smaller. Both versions use faces
-   the site already loads.
-
-   · /home-next/        Inter, one weight down (600), emphasis as before.
-   · /home-next/serif/  Instrument Serif, the brand's own serif, to compare.
-
-   Set here once rather than on each heading, so the sections shared with the
-   live home (the blog, the questions, the branch) follow the page they are on
-   and nothing about the live home changes. */
-.home-next :is(h1, h2, h3) {
-  font-weight: 600;
-}
-
-.home-next--serif :is(h1, h2, h3),
-.home-next--serif :is(h1, h2, h3) span {
+/* ── Headings ─────────────────────────────────────────────────────────────
+   Instrument Serif, the brand's own serif, chosen on 15 December over a lighter
+   Inter. It runs narrow and small for its size, so the card titles go up a step
+   to hold their place over the body text. */
+.home-next :is(h1, h2, h3),
+.home-next :is(h1, h2, h3) span {
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 400;
 }
 
-/* This serif runs narrow and small for its size: the card titles go up a step
-   to hold their place over the body text. */
-.home-next--serif h3.text-2xl {
+.home-next h3.text-2xl {
   font-size: 1.875rem;
+  line-height: 1.15;
 }
 
-.home-next--serif h3.text-lg {
+.home-next h3.text-lg {
   font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+/* ── Width ────────────────────────────────────────────────────────────────
+   The site's containers stop at 80vw; here they all go out to 92vw, navbar and
+   footer included, so everything still hangs from one left edge. */
+@media (min-width: 1280px) {
+  .home-next-page [class*='80vw'] {
+    max-width: min(108rem, 92vw);
+  }
+}
+
+/* ── Drawings ─────────────────────────────────────────────────────────────
+   At rest each one is finished. `data-seen` plays it once as it arrives; the
+   few that loop are slow. Less motion asked for: the finished drawing. */
+@media (prefers-reduced-motion: no-preference) {
+  .hn-draw [data-in] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 110ms + 150ms);
+  }
+  .hn-draw [data-bar] {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 110ms + 250ms);
+  }
+  .hn-draw [data-wipe] {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+  }
+  .hn-draw[data-seen] [data-in] {
+    opacity: 1;
+    transform: none;
+  }
+  .hn-draw[data-seen] [data-bar] {
+    transform: none;
+  }
+  .hn-draw[data-seen] [data-wipe] {
+    clip-path: inset(0);
+  }
+
+  .hn-wave {
+    animation: hn-wave 1.8s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * -230ms);
+  }
+  .hn-dot {
+    animation: hn-dot 0.9s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  .hn-flow {
+    animation: hn-flow 2.6s linear infinite;
+  }
+  .hn-halo {
+    animation: hn-halo 2.6s ease-out infinite;
+  }
+}
+
+@keyframes hn-wave {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes hn-dot {
+  from {
+    opacity: 0.25;
+  }
+}
+
+@keyframes hn-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes hn-halo {
+  from {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
 }
