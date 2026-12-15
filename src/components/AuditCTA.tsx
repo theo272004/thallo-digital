@@ -54,6 +54,8 @@ type Props = {
   /** The two navigating buttons. Off where the copy already offers the way out. */
   actions?: boolean;
   formVariant?: 'enquiry' | 'conversation';
+  /** A form of the page's own, in place of the shared one. */
+  form?: React.ReactNode;
 };
 
 export default function AuditCTA({
@@ -70,6 +72,7 @@ export default function AuditCTA({
   footnote,
   actions = true,
   formVariant = 'enquiry',
+  form,
 }: Props) {
   return (
     <section className="bg-white py-20 2xl:py-24 border-b border-gray-100" id={id}>
@@ -161,7 +164,7 @@ export default function AuditCTA({
               )}
             </div>
 
-            <PlanEnquiryForm plans={plans} activePlans={activePlans} variant={formVariant} />
+            {form ?? <PlanEnquiryForm plans={plans} activePlans={activePlans} variant={formVariant} />}
           </div>
         </div>
       </div>

@@ -130,11 +130,14 @@ const DEFAULT_HEADING = 'Questions we get <span class="italic text-[#39471D]">be
 export default function HomeFaq({
   heading = DEFAULT_HEADING,
   showIntro = true,
+  intro,
   items = DEFAULT_FAQS,
 }: {
   heading?: string;
   /** The "ask it in the form below" line under the heading. */
   showIntro?: boolean;
+  /** Replaces that line with another. */
+  intro?: React.ReactNode;
   items?: Faq[];
 } = {}) {
   return (
@@ -147,7 +150,10 @@ export default function HomeFaq({
               className="mb-4 font-sans text-4xl font-bold leading-[1.05] tracking-tight text-gray-900 sm:text-5xl"
               html={heading}
             />
-            {showIntro && (
+            {intro && (
+              <p className="max-w-[42ch] text-base font-medium leading-relaxed text-gray-500">{intro}</p>
+            )}
+            {showIntro && !intro && (
               <p className="max-w-[42ch] text-base font-medium leading-relaxed text-gray-500">
                 {/* "below": the questions sit above the closing panel now, and
                     the enquiry form lives inside it. */}

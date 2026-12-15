@@ -1,0 +1,31 @@
+/* Headings on /home-next/ only.
+
+   The Loom of 9 December asked for something more delicate than the extrabold
+   of the current home: lighter, or a little smaller. Both versions use faces
+   the site already loads.
+
+   · /home-next/        Inter, one weight down (600), emphasis as before.
+   · /home-next/serif/  Instrument Serif, the brand's own serif, to compare.
+
+   Set here once rather than on each heading, so the sections shared with the
+   live home (the blog, the questions, the branch) follow the page they are on
+   and nothing about the live home changes. */
+.home-next :is(h1, h2, h3) {
+  font-weight: 600;
+}
+
+.home-next--serif :is(h1, h2, h3),
+.home-next--serif :is(h1, h2, h3) span {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+}
+
+/* This serif runs narrow and small for its size: the card titles go up a step
+   to hold their place over the body text. */
+.home-next--serif h3.text-2xl {
+  font-size: 1.875rem;
+}
+
+.home-next--serif h3.text-lg {
+  font-size: 1.5rem;
+}

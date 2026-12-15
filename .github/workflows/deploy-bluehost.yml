@@ -49,6 +49,11 @@ jobs:
       - name: Leave the home archive off the live site
         run: rm -rf out/home-archive
 
+      # The next home page, under review on the Pages mirror
+      # (src/components/HomeNext). Not part of the live site until it is approved.
+      - name: Leave the home under review off the live site
+        run: rm -rf out/home-next
+
       # Fails the run before a single byte is uploaded if the destination has
       # not been set. The default that used to sit in `server-dir` was
       # /public_html/, which on this account belongs to a DIFFERENT website —

@@ -57,6 +57,9 @@ const DEFAULT_INTRO =
 /* When each circle appears on the scrubbed timeline: the moment its leaf
    blooms on the branch. */
 const CIRCLE_AT = [2.2, 4.05, 4.65, 6.28];
+/* With three steps the last circle still lands with the last side-shoot, which
+   is also when the line beside the circles finishes drawing. */
+const CIRCLE_AT_THREE = [2.2, 4.05, 6.28];
 
 export default function HowItWorks({
   heading = DEFAULT_HEADING,
@@ -64,6 +67,7 @@ export default function HowItWorks({
   steps = DEFAULT_STEPS,
   id = 'approach',
   compact = false,
+  cta,
 }: {
   heading?: string;
   /** Left out entirely when null: the 1 November home has no paragraph here. */
@@ -74,6 +78,8 @@ export default function HowItWorks({
    *  the archive's gaps spread them out and stretched the branch beside them
    *  (Cami, 2 November: "menos espacio"). The archive keeps its own. */
   compact?: boolean;
+  /** A button under the steps. Neither the live home nor the archive has one. */
+  cta?: React.ReactNode;
 } = {}) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -217,8 +223,9 @@ export default function HowItWorks({
     // ── Circle indicators — synced with plant blooms ───────────────────────
     // Line grows from circle 1 appearance through circle 4 appearance
     tl.to(lineRef.current,    { scaleY: 1, ease: 'none', duration: 4.08 }, 2.2);
+    const circleAt = circles.length === 3 ? CIRCLE_AT_THREE : CIRCLE_AT;
     circles.forEach((c, i) => {
-      if (c) tl.to(c, { scale: 1, opacity: 1, ease: 'power3.out', duration: 0.6 }, CIRCLE_AT[i] ?? CIRCLE_AT[CIRCLE_AT.length - 1]);
+      if (c) tl.to(c, { scale: 1, opacity: 1, ease: 'power3.out', duration: 0.6 }, circleAt[i] ?? circleAt[circleAt.length - 1]);
     });
 
     // ── Step highlights (non-scrubbed, one-way) ────────────────────────────
@@ -436,6 +443,9 @@ export default function HowItWorks({
             ))}
 
           </div>
+
+          {/* Level with the steps' text, past the column of circles. */}
+          {cta && <div className="lg:pl-14">{cta}</div>}
         </div>
       </div>
     </section>

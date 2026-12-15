@@ -1,0 +1,145 @@
+'use client';
+
+import React, { useState } from 'react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import HowItWorks, { type HowItWorksStep } from '@/components/HowItWorks';
+import Testimonials from '@/components/Testimonials';
+import AuditCTA from '@/components/AuditCTA';
+import HomeFaq from '@/components/HomeFaq';
+import { SplitReveal, scrollToEl, useRevealBatch } from '@/components/motion';
+import Cta from './Cta';
+import Hero from './Hero';
+import Comparison from './Comparison';
+import Programs from './Programs';
+import ReportStripe from './ReportStripe';
+import Expect from './Expect';
+import ContactForm, { type ProgramId } from './ContactForm';
+import AvailabilityPop from './AvailabilityPop';
+import '@/styles/home-next.css';
+
+/**
+ * The next home page, under review (December 2026).
+ *
+ * The copy is the approved draft's, word for word and in its order; the look is
+ * the site's own. Each section is one the site already has, with new words:
+ *
+ *   hero            the current hero, centred
+ *   why Thallo      the playbook's two panels (PlaybookContrast)
+ *   how it works    the branch (HowItWorks), three steps
+ *   programs        the plan cards from /services/
+ *   report stripe   the scan's photograph
+ *   what to expect  the icon cards from Show Buyers
+ *   insights        the blog section, fed by WordPress
+ *   contact         the closing photograph panel (AuditCTA)
+ *   questions       the accordion (HomeFaq)
+ *
+ * The navbar and footer are today's: the draft's menu is not the final one.
+ * The draft's "placeholder cards" note is an instruction, not copy, so it is
+ * not on the page.
+ */
+
+const STEPS: HowItWorksStep[] = [
+  {
+    title: 'Prepare & Interview',
+    body: 'We study the questions your buyers really ask, then interview your experts for one focused hour. There’s no homework or outline needed on your side.',
+  },
+  {
+    title: 'Build Multi-Channel Assets',
+    body: 'Our strategists and editors turn that expertise into content for your website, your leaders’ channels, and the third-party sources your buyers trust, all built for human buyers and AI engines.',
+  },
+  {
+    title: 'Track Results Across Every Channel',
+    body: 'We publish and distribute every piece, then track your Share of Answer across search, AI tools, and industry media. Those insights shape the next cycle, so your authority keeps compounding.',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Can you guarantee we’ll be recommended by ChatGPT or Google AI?',
+    a: 'No one can honestly promise that, because AI tools decide what to recommend on their own. What we can do is give them every reason to choose you, with original content from your experts and mentions in the sources they trust. We also track your Share of Answer, so you can see how often you’re recommended over time.',
+  },
+  {
+    q: 'What’s the difference between SEO and AEO?',
+    a: 'SEO helps you rank when buyers search on Google, while AEO helps you appear when they ask AI tools like ChatGPT or Perplexity for an answer. Both reward the same thing, which is clear and credible expertise, so we build every piece to work for both.',
+  },
+  {
+    q: 'How long does it take to see results?',
+    a: 'Authority builds over time, which is why our programs start with a 3-month minimum. You’ll see your first pieces live and your visibility tracked from the start, and the impact grows each month as your content, mentions, and citations add up.',
+  },
+  {
+    q: 'Do you work with companies outside the industries you list?',
+    a: 'Our deepest experience is in fintech, healthcare, legal, tech, and professional services. If your business is technical and expertise-driven, though, we’d be happy to talk and see if we’re the right fit.',
+  },
+  {
+    q: 'Can you work alongside our existing marketing team?',
+    a: 'Yes. We take full ownership of authority content, AEO, and external citations, so your team can stay focused on launches, campaigns, and paid acquisition.',
+  },
+];
+
+export default function HomeNext({ serif = false }: { serif?: boolean }) {
+  useRevealBatch('home-next');
+
+  /* A program card's button carries its program into the form's dropdown. */
+  const [program, setProgram] = useState<ProgramId | ''>('');
+  const startWith = (id: ProgramId) => {
+    setProgram(id);
+    scrollToEl('#contact');
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col bg-white">
+      <Navbar />
+      <main className={`home-next flex-grow ${serif ? 'home-next--serif' : ''}`}>
+        <Hero />
+        <Comparison />
+        <HowItWorks
+          id="how-it-works"
+          heading='One Hour From Your Team. <span class="block italic text-[#39471D]">A Full Month of Market Authority.</span>'
+          intro="Your team brings the expertise, and we take care of everything else, from research and writing to optimization and distribution."
+          steps={STEPS}
+          compact
+          cta={<Cta href="#contact">I&rsquo;m Ready for My First Interview</Cta>}
+        />
+        <Programs onStart={startWith} />
+        <ReportStripe />
+        <Expect />
+        <Testimonials heading="Latest Insights" cta="View All Articles" />
+        <AuditCTA
+          id="contact"
+          headingSlot={
+            <SplitReveal
+              as="h2"
+              className="mb-6 font-sans text-4xl font-bold leading-[1.05] tracking-tight text-white text-balance sm:text-5xl"
+              html='Tell Us Where You Want <span class="italic">to&nbsp;Grow</span>'
+            />
+          }
+          copy="We’ll look at where your company stands today and recommend the program that will move you forward fastest."
+          actions={false}
+          form={<ContactForm program={program} onProgram={setProgram} />}
+        />
+        <HomeFaq
+          heading='Frequently Asked <span class="italic text-[#39471D]">Questions</span>'
+          items={FAQS}
+          intro={
+            <>
+              Still have questions?{' '}
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToEl('#contact');
+                }}
+                className="font-semibold text-[#39471D] underline underline-offset-4 hover:text-[#55672E]"
+              >
+                Let&rsquo;s talk.
+              </a>
+            </>
+          }
+        />
+      </main>
+      <Footer />
+      <AvailabilityPop />
+    </div>
+  );
+}

@@ -276,7 +276,13 @@ function CardShell({ a, className, children }: { a: Article; className: string; 
   );
 }
 
-export default function Testimonials() {
+export default function Testimonials({
+  heading = 'Blogs & guides.',
+  cta = 'Read our blog',
+}: {
+  heading?: string;
+  cta?: string;
+} = {}) {
   const posts = usePosts();
   /* Real posts first, newest leading; planned notes fill what is left. */
   const slots = Array.from({ length: SLOTS }, (_, i) => posts[i] ?? PLANNED[(i - posts.length) % PLANNED.length]);
@@ -303,7 +309,7 @@ export default function Testimonials() {
             a mistake. */}
         <div className="mx-auto mb-9 max-w-2xl text-center">
           <h2 className="font-sans text-4xl font-bold leading-[1.05] tracking-tight text-gray-900 sm:text-5xl">
-            Blogs &amp; guides.
+            {heading}
           </h2>
         </div>
 
@@ -421,7 +427,7 @@ export default function Testimonials() {
             href="https://thallodigital.com/blog/"
             className="group inline-flex items-center gap-1.5 rounded-full border border-[#39471D] bg-[#39471D] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:border-[#55672E] hover:bg-[#55672E]"
           >
-            Read our blog
+            {cta}
             <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
