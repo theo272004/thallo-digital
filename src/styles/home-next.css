@@ -23,12 +23,38 @@
   line-height: 1.2;
 }
 
+/* The notes' titles are spans inside their links, not headings. Two lines of
+   this face take the room two of the old one did. */
+.home-next #blog span:is(.text-2xl, .text-lg) {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.home-next #blog span.text-2xl {
+  font-size: 2rem;
+}
+
+.home-next #blog span.text-lg {
+  min-height: 2.3em;
+  font-size: 1.5rem;
+  text-wrap: balance;
+}
+
 /* ── Width ────────────────────────────────────────────────────────────────
    The site's containers stop at 80vw; here they all go out to 92vw, navbar and
    footer included, so everything still hangs from one left edge. */
 @media (min-width: 1280px) {
   .home-next-page [class*='80vw'] {
     max-width: min(108rem, 92vw);
+  }
+}
+
+/* Wider cards made the lead note's cover taller with them, and the blog stopped
+   fitting a screen: a lower crop gives that back. */
+@media (min-width: 1024px) {
+  .home-next #blog img[class*='aspect-[2/1]'] {
+    aspect-ratio: 2.5 / 1;
   }
 }
 

@@ -12,6 +12,8 @@ import Draw from './Draw';
  * of the steps on /services/ (EngagementSteps): shapes and the site's own
  * marks, no words added to the copy.
  *
+ * The whole section fits one laptop screen, like the blog under it.
+ *
  * All six are the same grey card with white pieces on it. The first and last
  * were a wide photograph with the logos wired to a hub and an olive panel with
  * a climbing line; both read as stock AI art (15 December) and went.
@@ -194,12 +196,12 @@ const OUTCOMES: { title: string; Art: () => React.ReactElement }[] = [
 
 export default function Expect() {
   return (
-    <section id="what-to-expect" className="border-b border-gray-100 bg-white py-24 2xl:py-28">
+    <section id="what-to-expect" className="border-b border-gray-100 bg-white py-16 2xl:py-20">
       <div className="mx-auto max-w-[90rem] px-6 xl:max-w-[min(90rem,80vw)]">
-        <div className="mx-auto mb-12 max-w-3xl text-center">
+        <div className="mx-auto mb-8 max-w-3xl text-center">
           <SplitReveal
             as="h2"
-            className="mb-6 font-sans text-4xl leading-[1.05] tracking-tight text-gray-900 text-balance sm:text-5xl"
+            className="mb-4 font-sans text-4xl leading-[1.05] tracking-tight text-gray-900 text-balance sm:text-5xl"
             html='What Can You <span class="italic text-[#39471D]">Expect?</span>'
           />
           <p className="mx-auto max-w-[56ch] text-base font-medium leading-relaxed text-gray-500">
@@ -211,16 +213,20 @@ export default function Expect() {
           {OUTCOMES.map(({ title, Art }) => (
             <li key={title} data-reveal className="flex">
               <div className="lift flex w-full flex-col overflow-hidden rounded-3xl border border-gray-200 bg-[#F7F8F9] transition-all duration-300">
-                <div className="h-[13rem] px-6 pt-6 lg:h-[14.5rem]">
-                  <Art />
+                {/* The drawings are laid out full size and shown at four
+                    fifths, so the two rows fit one screen. */}
+                <div className="h-[10.25rem] px-6 pt-5">
+                  <div className="h-full [zoom:0.8]">
+                    <Art />
+                  </div>
                 </div>
-                <h3 className="px-6 pb-6 pt-5 text-center text-lg tracking-tight text-gray-900 text-balance">{title}</h3>
+                <h3 className="px-6 pb-5 pt-3.5 text-center text-lg tracking-tight text-gray-900 text-balance">{title}</h3>
               </div>
             </li>
           ))}
         </ul>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <Cta href="#contact">I Want These Results</Cta>
         </div>
       </div>
