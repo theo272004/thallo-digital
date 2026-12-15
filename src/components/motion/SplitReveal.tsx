@@ -34,10 +34,11 @@ export function SplitReveal({ as: Tag = 'h2', html, scroll = true, fade = true, 
         const soft = gsap.from(el, {
           opacity: 0,
           y: 14,
-          duration: 1,
+          duration: 0.8,
           ease: 'power2.out',
           clearProps: 'opacity,transform',
-          scrollTrigger: scroll ? { trigger: el, start: 'top 82%', once: true } : undefined,
+          // As it enters, so it is never behind the paragraph under it.
+          scrollTrigger: scroll ? { trigger: el, start: 'top 99%', once: true } : undefined,
         });
         return scroll ? whenPassed(el, () => soft.play()) : undefined;
       }
