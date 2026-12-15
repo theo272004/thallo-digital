@@ -348,3 +348,9 @@
     transform: rotate(3.5deg);
   }
 }
+
+/* The navbar slides away on the way down, but its shadow reached back into the
+   top of the screen: it goes with it. */
+.home-next-page [class*='-translate-y-[150%]'] > * {
+  box-shadow: none;
+}
