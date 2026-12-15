@@ -112,7 +112,7 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
                     ))}
                   </ul>
                 </div>
-                <Cta href="#contact" look="outline" onClick={() => onStart(p.id)} className="mt-6 w-full">
+                <Cta href="#contact" onClick={() => onStart(p.id)} className="mt-6 w-full">
                   Start With This Program
                 </Cta>
               </article>

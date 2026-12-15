@@ -4,11 +4,13 @@ import React from 'react';
 import ArrowUpRight from '@/components/ui/ArrowUpRight';
 import IndustryTicker from '@/components/ui/IndustryTicker';
 import BackgroundGrid from '@/components/Hero/BackgroundGrid';
+import HeroBranches from './HeroBranches';
 import { SplitReveal, Magnetic, scrollToEl } from '@/components/motion';
 
 /**
  * The current hero (HomeHero) with the new lede, the new pair of buttons and
- * the industries going by in the site's own ticker. Centred, as the Loom asked.
+ * the industries going by in the site's own ticker, between two
+ * branches (HeroBranches). Centred, as the Loom asked.
  *
  * Both buttons are meant for pages that do not exist yet. Until they do, each
  * goes to the section of this page that covers the same thing.
@@ -27,6 +29,7 @@ export default function Hero() {
   return (
     <section className="relative flex min-h-[100svh] w-full items-center overflow-hidden border-b border-gray-100 bg-white pb-16 pt-28">
       <BackgroundGrid />
+      <HeroBranches />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-col items-center px-6 text-center xl:max-w-[min(90rem,80vw)]">
         <SplitReveal
