@@ -12,7 +12,7 @@ import Draw from './Draw';
  * of the steps on /services/ (EngagementSteps): shapes and the site's own
  * marks, no words added to the copy.
  *
- * The whole section fits one laptop screen, like the blog under it.
+ * Heading to button fits one laptop screen, like the blog under it.
  *
  * All six are the same grey card with white pieces on it. The first and last
  * were a wide photograph with the logos wired to a hub and an olive panel with

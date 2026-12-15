@@ -62,6 +62,47 @@
   display: none;
 }
 
+/* ── Air between sections ─────────────────────────────────────────────────
+   One measure, above and below every section. Each came with its own (4rem to
+   6rem), so some sat closer than others (Cami, 15 December). The branch in "how
+   it works" hangs from the top edge, so there only its words take it. */
+.home-next {
+  --hn-air: 6rem;
+}
+
+@media (min-width: 1024px) {
+  .home-next {
+    --hn-air: 7rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .home-next {
+    --hn-air: 8.5rem;
+  }
+}
+
+.home-next > :is(#why-thallo, #programs, #what-to-expect, #blog, #contact, #faq),
+.home-next > #free-audit > .grid {
+  padding-block: var(--hn-air);
+}
+
+.home-next > #how-it-works {
+  padding-bottom: var(--hn-air);
+}
+
+@media (max-width: 1023px) {
+  .home-next > #how-it-works {
+    padding-top: var(--hn-air);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-next > #how-it-works > .grid > div:last-child {
+    padding-top: var(--hn-air);
+  }
+}
+
 /* ── Width ────────────────────────────────────────────────────────────────
    The site's containers stop at 80vw; here they all go out to 92vw, navbar and
    footer included, so everything still hangs from one left edge. */
