@@ -5,12 +5,15 @@ import ArrowUpRight from '@/components/ui/ArrowUpRight';
 import IndustryTicker from '@/components/ui/IndustryTicker';
 import BackgroundGrid from '@/components/Hero/BackgroundGrid';
 import HeroBranches from './HeroBranches';
-import { SplitReveal, Magnetic, scrollToEl } from '@/components/motion';
+import { Magnetic, scrollToEl } from '@/components/motion';
 
 /**
  * The current hero (HomeHero) with the new lede, the new pair of buttons and
  * the industries going by in the site's own ticker, between two
  * branches (HeroBranches). Centred, as the Loom asked.
+ *
+ * It opens empty and comes in by whole pieces, title first (`hn-enter`, in
+ * styles/home-next.css). CSS, so nothing shows and then hides as it hydrates.
  *
  * Both buttons are meant for pages that do not exist yet. Until they do, each
  * goes to the section of this page that covers the same thing.
@@ -32,26 +35,22 @@ export default function Hero() {
       <HeroBranches />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-col items-center px-6 text-center xl:max-w-[min(90rem,80vw)]">
-        <SplitReveal
-          as="h1"
-          scroll={false}
-          fade={false}
-          className="mb-8 max-w-[30ch] text-gray-900 text-balance"
+        <h1
+          className="hn-enter mb-8 max-w-[30ch] text-gray-900 text-balance"
           /* Larger than the current hero's 4.6rem on paper: this face is
              narrower, so it takes about the same width. */
           style={{ fontSize: 'clamp(2.75rem, 5.6vw, 5.5rem)', lineHeight: '1.06', letterSpacing: '-0.025em' }}
-          html={
-            '<span class="block">Build Authority That Helps</span> ' +
-            '<span class="mt-1 block italic text-[#39471D]">The Right Customers Choose You.</span>'
-          }
-        />
+        >
+          <span className="block">Build Authority That Helps</span>{' '}
+          <span className="mt-1 block italic text-[#39471D]">The Right Customers Choose You.</span>
+        </h1>
 
-        <p className="mb-10 max-w-[56ch] text-base font-medium leading-relaxed text-gray-500">
+        <p className="hn-enter mb-10 max-w-[56ch] text-base font-medium leading-relaxed text-gray-500">
           We turn one 60-minute interview a month with your experts into dominant visibility across search, AI
           recommendations, and industry&nbsp;media.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="hn-enter flex flex-wrap items-center justify-center gap-4">
           <Magnetic>
             <a
               href="#free-audit"
@@ -72,7 +71,7 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="mt-14 w-full">
+        <div className="hn-enter mt-14 w-full">
           <p className="mb-4 text-sm font-medium text-gray-500">Built for companies in</p>
           <IndustryTicker names={INDUSTRIES} width={640} />
         </div>

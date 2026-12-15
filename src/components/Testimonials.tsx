@@ -268,9 +268,20 @@ const PHOTO_TINT =
  * note has no href, and an <a> without one is not a link: no cursor, no focus,
  * nothing to open — see "Why the slots are fixed".
  */
-function CardShell({ a, className, children }: { a: Article; className: string; children: React.ReactNode }) {
+function CardShell({
+  a,
+  className,
+  still,
+  children,
+}: {
+  a: Article;
+  className: string;
+  /** The grid makes the entrance, not each card. */
+  still: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <a href={a.href} data-reveal className={`${CARD} ${a.href ? CARD_LINK : ''} ${className}`}>
+    <a href={a.href} data-reveal={still ? undefined : true} className={`${CARD} ${a.href ? CARD_LINK : ''} ${className}`}>
       {children}
     </a>
   );
@@ -279,9 +290,12 @@ function CardShell({ a, className, children }: { a: Article; className: string; 
 export default function Testimonials({
   heading = 'Blogs & guides.',
   cta = 'Read our blog',
+  together = false,
 }: {
   heading?: string;
   cta?: string;
+  /** Fade the notes in all at once, in place, instead of one by one. */
+  together?: boolean;
 } = {}) {
   const posts = usePosts();
   /* Real posts first, newest leading; planned notes fill what is left. */
@@ -313,10 +327,10 @@ export default function Testimonials({
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.05fr_1fr]">
+        <div data-reveal={together ? 'fade' : undefined} className="grid grid-cols-1 gap-4 lg:grid-cols-[1.05fr_1fr]">
 
           {/* ── Lead note ─────────────────────────────────────────────────── */}
-          <CardShell a={lead} className="flex-col p-3">
+          <CardShell a={lead} still={together} className="flex-col p-3">
             {/* The cover: its own block above the words, not a ground beneath
                 them. 2:1 since 3 November, so the section ends clear of the
                 bottom of a laptop screen; before that 16:9, and 16:9 rather than 16:10 — with three notes beside it now
@@ -367,7 +381,7 @@ export default function Testimonials({
               /* items-stretch, so the text column runs the card's full
                  height and "Read the note" sits on the bottom edge instead
                  of hanging at the top over an empty band (Cami, 3 November). */
-              <CardShell key={i} a={a} className="flex-1 basis-0 items-stretch gap-5 p-4">
+              <CardShell key={i} a={a} still={together} className="flex-1 basis-0 items-stretch gap-5 p-4">
                 <span className="flex min-w-0 flex-1 flex-col">
                   <Meta a={a} />
 

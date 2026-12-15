@@ -19,6 +19,9 @@ type Props = {
  * Masked, line-by-line slide-up for headings — the signature reveal.
  * GSAP 3.13 SplitText: built-in line masks, autoSplit re-splitting on font
  * load / resize, aria:'auto' so screen readers & SEO keep intact text.
+ *
+ * Inside `data-soft-headings` the heading fades in whole instead: the mask shows
+ * the letters cut in half on their way up (Cami, 15 December).
  */
 export function SplitReveal({ as: Tag = 'h2', html, scroll = true, fade = true, id, className, style }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -26,6 +29,18 @@ export function SplitReveal({ as: Tag = 'h2', html, scroll = true, fade = true, 
     () => {
       const el = ref.current!;
       if (prefersReducedMotion()) return; // stays visible
+
+      if (el.closest('[data-soft-headings]')) {
+        const soft = gsap.from(el, {
+          opacity: 0,
+          y: 14,
+          duration: 1,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: scroll ? { trigger: el, start: 'top 82%', once: true } : undefined,
+        });
+        return scroll ? whenPassed(el, () => soft.play()) : undefined;
+      }
 
       // autoSplit re-splits on resize and font load and builds a new tween
       // each time; the jump fallback below plays whichever one is current.

@@ -6,6 +6,7 @@ import { gsap, useGSAP, ScrollTrigger, EASE, DUR, STAGGER, prefersReducedMotion 
  * Batches every [data-reveal] element on the page into a staggered fade+rise,
  * once, as it enters the viewport. Call once from the page root; pass a `dep`
  * (e.g. the current view) so it re-runs and re-scans when the view swaps.
+ * `data-reveal="fade"` fades in place, without the rise.
  * Reduced-motion → everything shown instantly.
  */
 export function useRevealBatch(dep?: unknown) {
@@ -20,7 +21,7 @@ export function useRevealBatch(dep?: unknown) {
       }
 
       // Pre-hide so items don't flash before their batch fires.
-      gsap.set(items, { autoAlpha: 0, y: 26 });
+      gsap.set(items, { autoAlpha: 0, y: (_, el: HTMLElement) => (el.dataset.reveal === 'fade' ? 0 : 26) });
 
       ScrollTrigger.batch(items, {
         start: 'top 88%',

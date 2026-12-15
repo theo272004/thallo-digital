@@ -90,7 +90,7 @@ export default function HomeNext() {
   return (
     <div className="home-next-page flex min-h-screen flex-col bg-white">
       <Navbar />
-      <main className="home-next flex-grow">
+      <main data-soft-headings className="home-next flex-grow">
         <Hero />
         <Comparison />
         <HowItWorks
@@ -105,7 +105,7 @@ export default function HomeNext() {
         <Programs onStart={startWith} />
         <ReportStripe />
         <Expect />
-        <Testimonials heading="Latest Insights" cta="View All Articles" />
+        <Testimonials heading="Latest Insights" cta="View All Articles" together />
         <AuditCTA
           id="contact"
           headingSlot={

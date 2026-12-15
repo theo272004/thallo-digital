@@ -286,6 +286,25 @@
   }
 }
 
+/* ── The hero's entrance ──────────────────────────────────────────────────
+   Whole pieces, title first. */
+@media (prefers-reduced-motion: no-preference) {
+  .hn-enter {
+    animation: hn-enter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+  }
+  h1.hn-enter {
+    animation-duration: 1.2s;
+    animation-delay: 0.2s;
+  }
+}
+
+@keyframes hn-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 /* ── The hero's branches ──────────────────────────────────────────────────
    Finished at rest. They grow once as the page opens, then keep a slow sway. */
 @media (prefers-reduced-motion: no-preference) {
