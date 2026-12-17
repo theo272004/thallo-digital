@@ -13,8 +13,7 @@ import Comparison from './Comparison';
 import Programs from './Programs';
 import Expect from './Expect';
 import Insights from './Insights';
-import { FONT_VARS } from './font';
-import FontSwitch from './FontSwitch';
+import { heading } from './font';
 import ContactForm, { type ProgramId } from './ContactForm';
 import AvailabilityPop from './AvailabilityPop';
 import '@/styles/home-next.css';
@@ -92,7 +91,7 @@ export default function HomeNext() {
   };
 
   return (
-    <div className={`home-next-page flex min-h-screen flex-col bg-white ${FONT_VARS}`}>
+    <div className={`home-next-page flex min-h-screen flex-col bg-white ${heading.variable}`}>
       <Navbar />
       <main data-soft-headings className="home-next flex-grow">
         <Hero />
@@ -145,7 +144,6 @@ export default function HomeNext() {
       </main>
       <Footer />
       <AvailabilityPop />
-      <FontSwitch />
     </div>
   );
 }

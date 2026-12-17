@@ -4,32 +4,14 @@
    changes. */
 
 /* ── Headings ─────────────────────────────────────────────────────────────
-   Four faces on trial (HomeNext/font.ts, FontSwitch). Nothing here is italic
-   (16 December): the second half of a title is told apart by its colour. */
-.home-next-page {
-  --hn-face: var(--font-h1);
-  --hn-weight: 400;
-  --hn-track: -0.012em;
-}
-.home-next-page[data-letra='2'] {
-  --hn-face: var(--font-h2);
-}
-.home-next-page[data-letra='3'] {
-  --hn-face: var(--font-h3);
-  --hn-track: -0.035em;
-}
-.home-next-page[data-letra='4'] {
-  --hn-face: var(--font-h4);
-  --hn-weight: 500;
-  --hn-track: -0.025em;
-}
-
+   Marcellus (HomeNext/font.ts). Nothing here is italic (16 December): the
+   second half of a title is told apart by its colour alone. */
 .home-next :is(h1, h2, h3),
 .home-next :is(h1, h2, h3) span {
-  font-family: var(--hn-face), Georgia, serif;
-  font-weight: var(--hn-weight);
-  letter-spacing: var(--hn-track);
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 400;
   font-style: normal;
+  letter-spacing: -0.012em;
 }
 
 /* One scale for the page: h1 from the hero, h2 3rem, every h3 1.625rem whatever
@@ -188,7 +170,13 @@
   box-shadow: none;
 }
 
-/* The branch between the outcomes is the hero's, held until it is on screen. */
-.hx:not([data-seen]) :is(.hb-stem, .hb-leaf) {
-  animation-play-state: paused;
+/* The outcome cards: the leaf gives a little under the cursor. */
+.hn-outcome svg {
+  transform-origin: top right;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hn-outcome:hover svg {
+    transform: rotate(-7deg) scale(1.06);
+  }
 }
