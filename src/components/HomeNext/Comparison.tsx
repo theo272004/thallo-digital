@@ -1,15 +1,15 @@
 'use client';
 
 import React from 'react';
+import { Check, X } from 'lucide-react';
 import { SplitReveal } from '@/components/motion';
-import { BASE } from '@/lib/site';
 import Cta from './Cta';
 
 /**
  * Other agencies against Thallo: the playbook's frame (PlaybookContrast) with
- * the new rows. The marks are that section's too, the hollow ring for what is
- * left behind and the white isotipo for what we do, instead of the draft's red
- * cross and bright green tick, which are not in the palette.
+ * the new rows. A cross and a tick, as in the
+ * draft, in a brick red and a pale olive that sit with the palette (16 December:
+ * they say it faster than the brand's own marks did).
  *
  * From lg the rows are shared by both panels, so each pair reads across even
  * when one side wraps and the other does not.
@@ -43,7 +43,7 @@ export default function Comparison() {
           <SplitReveal
             as="h2"
             className="mb-6 font-sans text-4xl leading-[1.08] tracking-tight text-gray-900 text-balance sm:text-5xl"
-            html='Buyers Trust Real Expertise, <span class="italic lg:block text-[#39471D]">and That’s What Gets You Recommended.</span>'
+            html='Buyers Trust Real Expertise, <span class="lg:block text-[#39471D]">and That’s What Gets You Recommended.</span>'
           />
           <p className="mx-auto max-w-[68ch] text-base font-medium leading-relaxed text-gray-500">
             Today, buyers research across search engines, AI tools, and other platforms they already trust. But before
@@ -60,49 +60,20 @@ export default function Comparison() {
                 key={before}
                 className="flex items-start gap-3.5 border-b border-gray-200/70 py-4 text-base font-medium leading-relaxed text-gray-500 last:border-0 last:pb-0"
               >
-                <span
-                  aria-hidden
-                  className="mt-[0.25rem] flex h-[1.125rem] w-[1.125rem] shrink-0 items-center justify-center rounded-full border border-gray-300"
-                >
-                  <span className="block h-[1.5px] w-[0.45rem] rounded-full bg-gray-400" />
-                </span>
+                <X aria-hidden="true" strokeWidth={2.5} className="mt-[0.2rem] h-5 w-5 shrink-0 text-[#B4483A]" />
                 <span className="text-balance">{before}</span>
               </p>
             ))}
           </div>
 
-          <div className={`${PANEL} border-transparent bg-[#171A10]`}>
-            <img
-              src={`${BASE}/notebook-desk.webp`}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-cover"
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0 -z-10"
-              style={{
-                background:
-                  'linear-gradient(to right, rgba(23,26,16,.94) 0%, rgba(23,26,16,.84) 45%, rgba(23,26,16,.66) 100%)',
-              }}
-            />
+          <div className={`${PANEL} border-transparent bg-[#55672E]`}>
             <h3 className="mb-4 text-2xl tracking-tight text-white">Thallo Authority Programs</h3>
             {ROWS.map(([, after]) => (
               <p
                 key={after}
-                className="flex items-start gap-3.5 border-b border-white/15 py-4 text-base font-medium leading-relaxed text-white last:border-0 last:pb-0"
+                className="flex items-start gap-3.5 border-b border-white/20 py-4 text-base font-medium leading-relaxed text-white last:border-0 last:pb-0"
               >
-                <img
-                  src={`${BASE}/isotipo.png`}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  className="mt-[0.3rem] block h-4 w-4 shrink-0 select-none object-contain"
-                  style={{ filter: 'brightness(0) invert(1)' }}
-                />
+                <Check aria-hidden="true" strokeWidth={2.75} className="mt-[0.2rem] h-5 w-5 shrink-0 text-[#DDE3BC]" />
                 <span className="text-balance">{after}</span>
               </p>
             ))}

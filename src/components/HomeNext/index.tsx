@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import HowItWorks, { type HowItWorksStep } from '@/components/HowItWorks';
-import Testimonials from '@/components/Testimonials';
 import AuditCTA from '@/components/AuditCTA';
 import HomeFaq from '@/components/HomeFaq';
 import { SplitReveal, scrollToEl, useRevealBatch } from '@/components/motion';
@@ -14,6 +13,8 @@ import Comparison from './Comparison';
 import Programs from './Programs';
 import ReportStripe from './ReportStripe';
 import Expect from './Expect';
+import Insights from './Insights';
+import { heading } from './font';
 import ContactForm, { type ProgramId } from './ContactForm';
 import AvailabilityPop from './AvailabilityPop';
 import '@/styles/home-next.css';
@@ -27,16 +28,19 @@ import '@/styles/home-next.css';
  *   hero            the current hero, centred, with the industries ticker
  *   why Thallo      the playbook's two panels (PlaybookContrast)
  *   how it works    the branch (HowItWorks), three steps
- *   programs        the plan cards from /services/, the engine's photograph
- *   report          the visibility console (ResultsDashboard)
- *   what to expect  drawings in the manner of EngagementSteps
- *   insights        the blog section, fed by WordPress
+ *   programs        the plan cards from /services/, then two plain notes
+ *   report          a thin band: a giveaway, and not there to stay
+ *   what to expect  six titles with a small mark each
+ *   insights        three text cards, fed by WordPress like the live blog's
  *   contact         the closing photograph panel (AuditCTA)
  *   questions       the accordion (HomeFaq)
  *
  * The navbar and footer are today's: the draft's menu is not the final one.
  * The draft's "placeholder cards" note is an instruction, not copy, so it is
  * not on the page.
+ *
+ * Second review (16 December): the words lead. No italics, a sturdier serif,
+ * and whatever drew the eye away from the text went or got smaller.
  */
 
 const STEPS: HowItWorksStep[] = [
@@ -49,7 +53,7 @@ const STEPS: HowItWorksStep[] = [
     body: 'Our strategists and editors turn that expertise into content for your website, your leaders’ channels, and the third-party sources your buyers trust, all built for human buyers and AI engines.',
   },
   {
-    title: 'Track Results Across Every Channel',
+    title: 'Distribute & Track Results',
     body: 'We publish and distribute every piece, then track your Share of Answer across search, AI tools, and industry media. Those insights shape the next cycle, so your authority keeps compounding.',
   },
 ];
@@ -88,31 +92,32 @@ export default function HomeNext() {
   };
 
   return (
-    <div className="home-next-page flex min-h-screen flex-col bg-white">
+    <div className={`home-next-page flex min-h-screen flex-col bg-white ${heading.variable}`}>
       <Navbar />
       <main data-soft-headings className="home-next flex-grow">
         <Hero />
         <Comparison />
         <HowItWorks
           id="how-it-works"
-          heading='One Hour From Your Team. <span class="block italic text-[#39471D]">A Full Month of Market Authority.</span>'
+          heading='One Hour From Your Team. <span class="block text-[#39471D]">A Full Month of Market Authority.</span>'
           intro="Your team brings the expertise, and we take care of everything else, from research and writing to optimization and distribution."
           steps={STEPS}
           compact
           branchTo="column"
+          grow="once"
           cta={<Cta href="#contact">I&rsquo;m Ready for My First Interview</Cta>}
         />
         <Programs onStart={startWith} />
         <ReportStripe />
         <Expect />
-        <Testimonials heading="Latest Insights" cta="View All Articles" together />
+        <Insights />
         <AuditCTA
           id="contact"
           headingSlot={
             <SplitReveal
               as="h2"
               className="mb-6 font-sans text-4xl font-bold leading-[1.05] tracking-tight text-white text-balance sm:text-5xl"
-              html='Tell Us Where You Want <span class="italic">to&nbsp;Grow</span>'
+              html='Tell Us Where You Want to&nbsp;Grow'
             />
           }
           copy="We’ll look at where your company stands today and recommend the program that will move you forward fastest."
@@ -120,7 +125,7 @@ export default function HomeNext() {
           form={<ContactForm program={program} onProgram={setProgram} />}
         />
         <HomeFaq
-          heading='Frequently Asked <span class="italic text-[#39471D]">Questions</span>'
+          heading='Frequently Asked <span class="text-[#39471D]">Questions</span>'
           items={FAQS}
           intro={
             <>

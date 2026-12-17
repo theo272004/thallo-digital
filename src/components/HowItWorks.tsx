@@ -69,6 +69,7 @@ export default function HowItWorks({
   compact = false,
   cta,
   branchTo = 'step',
+  grow = 'scroll',
 }: {
   heading?: string;
   /** Left out entirely when null: the 1 November home has no paragraph here. */
@@ -84,6 +85,10 @@ export default function HowItWorks({
   /** Compact only. Where the last bloom lands: level with the last circle, or
    *  carried on to the foot of the column beside it. */
   branchTo?: 'step' | 'column';
+  /** `scroll` draws the branch as the page moves; `once` grows it whole, in a
+   *  couple of seconds, as the section arrives, so it is finished by the time
+   *  anyone starts reading. Fixed for the life of the component. */
+  grow?: 'scroll' | 'once';
 } = {}) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -201,14 +206,19 @@ export default function HowItWorks({
     });
 
     // ── Main scrubbed timeline ─────────────────────────────────────────────
+    const once = grow === 'once';
     const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 80%',
-        end: 'bottom 90%',
-        scrub: 1,
-      },
+      scrollTrigger: once
+        ? { trigger: sectionRef.current, start: 'top 70%', once: true }
+        : {
+            trigger: sectionRef.current,
+            start: 'top 80%',
+            end: 'bottom 90%',
+            scrub: 1,
+          },
     });
+    /* The same eleven beats, in 2.2 seconds. */
+    if (once) tl.timeScale(5);
 
     tl.to(stemRef.current, { strokeDashoffset: 0, ease: 'none', duration: 10 }, 0);
 
@@ -240,15 +250,15 @@ export default function HowItWorks({
     stepRefs.current.forEach((el) => {
       if (!el) return;
       ScrollTrigger.create({
-        trigger: el,
-        start: 'top 78%',
+        trigger: once ? sectionRef.current : el,
+        start: once ? 'top 70%' : 'top 78%',
         onEnter:     () => { el.classList.add('opacity-100');    el.classList.remove('opacity-40'); },
         onLeaveBack: () => { el.classList.remove('opacity-100'); el.classList.add('opacity-40'); },
       });
     });
 
     return () => ScrollTrigger.getAll().forEach((t) => t.kill());
-  }, []);
+  }, [grow]);
 
   return (
     <section

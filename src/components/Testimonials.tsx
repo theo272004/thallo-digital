@@ -186,7 +186,7 @@ function toArticle(p: WPPost): Article {
 }
 
 /** The newest posts on the blog, or FALLBACK until (and unless) they arrive. */
-function usePosts(): Article[] {
+export function usePosts(): Article[] {
   const [posts, setPosts] = useState<Article[]>(FALLBACK);
 
   useEffect(() => {
@@ -268,35 +268,15 @@ const PHOTO_TINT =
  * note has no href, and an <a> without one is not a link: no cursor, no focus,
  * nothing to open — see "Why the slots are fixed".
  */
-function CardShell({
-  a,
-  className,
-  still,
-  children,
-}: {
-  a: Article;
-  className: string;
-  /** The grid makes the entrance, not each card. */
-  still: boolean;
-  children: React.ReactNode;
-}) {
+function CardShell({ a, className, children }: { a: Article; className: string; children: React.ReactNode }) {
   return (
-    <a href={a.href} data-reveal={still ? undefined : true} className={`${CARD} ${a.href ? CARD_LINK : ''} ${className}`}>
+    <a href={a.href} data-reveal className={`${CARD} ${a.href ? CARD_LINK : ''} ${className}`}>
       {children}
     </a>
   );
 }
 
-export default function Testimonials({
-  heading = 'Blogs & guides.',
-  cta = 'Read our blog',
-  together = false,
-}: {
-  heading?: string;
-  cta?: string;
-  /** Fade the notes in all at once, in place, instead of one by one. */
-  together?: boolean;
-} = {}) {
+export default function Testimonials() {
   const posts = usePosts();
   /* Real posts first, newest leading; planned notes fill what is left. */
   const slots = Array.from({ length: SLOTS }, (_, i) => posts[i] ?? PLANNED[(i - posts.length) % PLANNED.length]);
@@ -323,14 +303,14 @@ export default function Testimonials({
             a mistake. */}
         <div className="mx-auto mb-9 max-w-2xl text-center">
           <h2 className="font-sans text-4xl font-bold leading-[1.05] tracking-tight text-gray-900 sm:text-5xl">
-            {heading}
+            Blogs &amp; guides.
           </h2>
         </div>
 
-        <div data-reveal={together ? 'fade' : undefined} className="grid grid-cols-1 gap-4 lg:grid-cols-[1.05fr_1fr]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.05fr_1fr]">
 
           {/* ── Lead note ─────────────────────────────────────────────────── */}
-          <CardShell a={lead} still={together} className="flex-col p-3">
+          <CardShell a={lead} className="flex-col p-3">
             {/* The cover: its own block above the words, not a ground beneath
                 them. 2:1 since 3 November, so the section ends clear of the
                 bottom of a laptop screen; before that 16:9, and 16:9 rather than 16:10 — with three notes beside it now
@@ -381,7 +361,7 @@ export default function Testimonials({
               /* items-stretch, so the text column runs the card's full
                  height and "Read the note" sits on the bottom edge instead
                  of hanging at the top over an empty band (Cami, 3 November). */
-              <CardShell key={i} a={a} still={together} className="flex-1 basis-0 items-stretch gap-5 p-4">
+              <CardShell key={i} a={a} className="flex-1 basis-0 items-stretch gap-5 p-4">
                 <span className="flex min-w-0 flex-1 flex-col">
                   <Meta a={a} />
 
@@ -441,7 +421,7 @@ export default function Testimonials({
             href="https://thallodigital.com/blog/"
             className="group inline-flex items-center gap-1.5 rounded-full border border-[#39471D] bg-[#39471D] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:border-[#55672E] hover:bg-[#55672E]"
           >
-            {cta}
+            Read our blog
             <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>

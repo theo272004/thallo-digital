@@ -37,12 +37,10 @@ export default function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-col items-center px-6 text-center xl:max-w-[min(90rem,80vw)]">
         <h1
           className="hn-enter mb-8 max-w-[30ch] text-gray-900 text-balance"
-          /* Larger than the current hero's 4.6rem on paper: this face is
-             narrower, so it takes about the same width. */
-          style={{ fontSize: 'clamp(2.75rem, 5.6vw, 5.5rem)', lineHeight: '1.06', letterSpacing: '-0.025em' }}
+          style={{ fontSize: 'clamp(2.5rem, 4.45vw, 4.5rem)', lineHeight: '1.1', letterSpacing: '-0.025em' }}
         >
           <span className="block">Build Authority That Helps</span>{' '}
-          <span className="mt-1 block italic text-[#39471D]">The Right Customers Choose You.</span>
+          <span className="mt-1 block text-[#39471D]">The Right Customers Choose You.</span>
         </h1>
 
         <p className="hn-enter mb-10 max-w-[56ch] text-base font-medium leading-relaxed text-gray-500">
