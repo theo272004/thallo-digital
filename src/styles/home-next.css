@@ -170,13 +170,32 @@
   box-shadow: none;
 }
 
-/* The outcome cards: the leaf gives a little under the cursor. */
-.hn-outcome svg {
-  transform-origin: top right;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+/* ── The outcome cards ────────────────────────────────────────────────────
+   White glass. The shade behind is blurred once, as a picture, and the cards
+   blur it again. It is never animated: that would redraw the glass every frame. */
+.hn-shade {
+  opacity: 0.34;
+  filter: blur(1px);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hn-outcome:hover svg {
-    transform: rotate(-7deg) scale(1.06);
+
+.hn-glass {
+  border: 1px solid #fff;
+  background: linear-gradient(140deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.56));
+  box-shadow:
+    0 0 0 1px rgb(23 26 16 / 0.06),
+    0 18px 40px -24px rgb(23 26 16 / 0.28);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s;
+}
+
+@media (hover: hover) {
+  .hn-glass:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgb(85 103 46 / 0.35),
+      0 24px 46px -24px rgb(23 26 16 / 0.34);
   }
 }
