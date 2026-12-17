@@ -39,9 +39,9 @@ export default function Expect() {
           {OUTCOMES.map((title) => (
             <li
               key={title}
-              className="lift flex min-h-[7.5rem] items-center rounded-3xl border border-gray-200 bg-white p-7 shadow-[0_6px_20px_-8px_rgba(23,26,16,0.14)] transition-all duration-300 sm:min-h-[11rem] sm:p-9"
+              className="lift flex min-h-[6rem] items-center rounded-3xl border border-gray-200 bg-white p-7 shadow-[0_6px_20px_-8px_rgba(23,26,16,0.14)] transition-all duration-300 sm:min-h-[8.5rem] sm:p-8"
             >
-              <h3 className="hn-large max-w-[12ch] text-balance text-gray-900">{title}</h3>
+              <h3 className="max-w-[14ch] text-balance text-gray-900">{title}</h3>
             </li>
           ))}
         </ul>

@@ -14,23 +14,20 @@
   letter-spacing: -0.012em;
 }
 
-/* One scale for the page: h1 from the hero, h2 3rem, every h3 1.625rem whatever
-   step the component asked for. */
+/* The site's own scale: h2 3rem, card titles 1.5rem, and the titles of items in
+   a list (steps, notes) a step under, whatever the component asked for. */
 .home-next h2 {
   line-height: 1.12;
 }
 
 .home-next h3 {
-  font-size: 1.625rem;
+  font-size: 1.5rem;
   line-height: 1.25;
 }
 
-/* The six outcomes: the titles are all the section has to say. */
-@media (min-width: 1024px) {
-  .home-next h3.hn-large {
-    font-size: 2rem;
-    line-height: 1.2;
-  }
+.home-next :is(#how-it-works, #blog) h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
 
 /* ── Air between sections ─────────────────────────────────────────────────

@@ -127,7 +127,7 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
             Words on the ground, not another card: the section already has
             three (16 December, "too much cards"). */}
         <div data-reveal className="mx-auto mt-16 flex max-w-[60ch] flex-col items-center text-center">
-          <p className="mb-7 text-lg font-medium leading-relaxed text-gray-600 text-balance">
+          <p className="mb-7 text-base font-medium leading-relaxed text-gray-600 text-balance">
             <strong className="font-semibold text-gray-900">Looking for full-funnel authority?</strong>{' '}
             Ask about The Authority Engine, our integrated program that combines SEO&nbsp;&amp;&nbsp;AEO, Expert Voice, and
             External&nbsp;Signals.

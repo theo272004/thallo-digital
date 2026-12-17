@@ -89,10 +89,10 @@ const FOCUS: [string, string][] = [
   ['engine-bg', '22% 62%'],
   ['results-bg', '40% 50%'],
 ];
-const focusOf = (src: string) => FOCUS.find(([k]) => src.includes(k))?.[1];
+export const focusOf = (src: string) => FOCUS.find(([k]) => src.includes(k))?.[1];
 
 /** Each slot's picture: the post's own cover unless an earlier card shows it. */
-function pictures(slots: Article[]): string[] {
+export function pictures(slots: Article[]): string[] {
   const seen = new Set<string>();
   return slots.map((a, i) => {
     const own = a.image && !seen.has(a.image) ? a.image : undefined;
@@ -258,7 +258,7 @@ const CARD_LINK = 'group lift';
 /* Two layers, top one first: a near-black shadow rising from the
    bottom-left corner only (Cami, 5 October: "más oscuras", from one corner),
    over the olive tint. */
-const PHOTO_TINT =
+export const PHOTO_TINT =
   'linear-gradient(to top right, rgba(10,11,7,.72) 0%, rgba(10,11,7,.35) 35%, rgba(10,11,7,0) 70%), ' +
   'linear-gradient(to top, rgba(23,26,16,.78) 0%, rgba(57,71,29,.45) 55%, rgba(57,71,29,.15) 100%)';
 
