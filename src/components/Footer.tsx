@@ -1,5 +1,5 @@
 import React from 'react';
-import { BASE, BLOG_URL, RESEARCH_URL } from '@/lib/site';
+import { BASE, BLOG_URL, HOME, RESEARCH_URL } from '@/lib/site';
 
 type FooterLink = { label: string; href: string; external?: boolean };
 
@@ -47,7 +47,7 @@ export default function Footer() {
           /industries/ until each has a page of its own. */}
       <div className="max-w-[90rem] xl:max-w-[min(90rem,80vw)] mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
         <div className="md:col-span-1">
-          <a href={`${BASE}/`} className="inline-block mb-4">
+          <a href={HOME} className="inline-block mb-4">
             {/* Trimmed of its transparent margin, so h-5 is 20px of actual
                 wordmark. width/height are the real ratio (7.09:1) — the box is
                 reserved before the file lands, so the footer never reflows. */}

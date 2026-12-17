@@ -18,6 +18,9 @@
  */
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '/thallo-digital';
 
+/** Where the logo leads. On the review mirror, to the next home page. */
+export const HOME = process.env.NEXT_PUBLIC_REVIEW ? `${BASE}/home-next/` : `${BASE}/`;
+
 /**
  * The canonical home of this site.
  *

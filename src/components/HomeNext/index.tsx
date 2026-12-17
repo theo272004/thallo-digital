@@ -114,8 +114,8 @@ export default function HomeNext() {
           headingSlot={
             <SplitReveal
               as="h2"
-              className="mb-6 font-sans text-4xl font-bold leading-[1.05] tracking-tight text-white text-balance sm:text-5xl"
-              html='Tell Us Where You Want to&nbsp;Grow'
+              className="mb-6 whitespace-nowrap font-sans text-[clamp(1.7rem,8.2vw,3.5rem)] tracking-tight text-white lg:text-[2.3rem] xl:text-[min(3.9vw,3.9rem)]"
+              html='Tell Us Where <span class="block text-[#CBD0AC]">You Want to Grow</span>'
             />
           }
           copy="We’ll look at where your company stands today and recommend the program that will move you forward fastest."

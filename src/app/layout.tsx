@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScrollProvider from "@/components/motion/SmoothScrollProvider";
 import Analytics from "@/components/Analytics";
 import { PLANS_ID } from "@/lib/schema";
+import { REVIEW_CLASS } from "review-type";
 
 /**
  * Italic is loaded on purpose.
@@ -113,7 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${instrumentSerif.variable} ${spaceMono.variable} h-full antialiased ${REVIEW_CLASS}`.trim()}
       style={{ scrollBehavior: 'smooth' }}
     >
       <body className="min-h-full flex flex-col font-sans bg-white text-gray-900">

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import ArrowUpRight from '@/components/ui/ArrowUpRight';
 import { Magnetic } from '@/components/motion';
-import { BASE, BLOG_URL, RESEARCH_URL } from '@/lib/site';
+import { BASE, BLOG_URL, HOME, RESEARCH_URL } from '@/lib/site';
 
 /**
  * `page` is the route this link owns, when it owns one. The two anchors point
@@ -82,7 +82,7 @@ export default function Navbar() {
             : 'bg-white/[0.94] border border-white/60 shadow-[0_12px_36px_-18px_rgba(57,71,29,0.22)]'
         }`}
       >
-        <a href={`${BASE}/`} className="flex items-center gap-2 group shrink-0">
+        <a href={HOME} className="flex items-center gap-2 group shrink-0">
           <img src={`${BASE}/logo.png`} alt="Thallo Digital" className="h-9 sm:h-11 object-contain" />
         </a>
 
@@ -155,7 +155,7 @@ export default function Navbar() {
     {mobileMenuOpen && (
       <div className="fixed inset-0 z-[60] bg-white p-8 flex flex-col gap-8 overscroll-contain">
         <div className="flex items-start justify-between">
-          <a href={`${BASE}/`} onClick={() => setMobileMenuOpen(false)}>
+          <a href={HOME} onClick={() => setMobileMenuOpen(false)}>
             <img src={`${BASE}/logo.png`} alt="Thallo Digital" className="h-9 object-contain" />
           </a>
           <button
