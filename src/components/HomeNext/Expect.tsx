@@ -1,10 +1,14 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
 import { SplitReveal } from '@/components/motion';
 import Cta from './Cta';
 
 /**
- * Six outcomes on six plain white cards. The title is all each one has to say,
- * and nothing sits behind it.
+ * Six outcomes on six plain cards. The title is all each one has to say, and
+ * nothing sits behind it. One card is always olive: the one under the cursor,
+ * and the last one it was on once it leaves. Where there is no cursor, the one
+ * crossing the middle of the screen.
  *
  * No icons: they read as generated (17 December). The animated drawings before
  * them took the eye off the words; those are in the history (e0a91cd), for the
@@ -20,6 +24,23 @@ const OUTCOMES = [
 ];
 
 export default function Expect() {
+  const [active, setActive] = useState(0);
+  const list = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (!list.current || window.matchMedia('(hover: hover)').matches) return;
+    const cards = Array.from(list.current.children);
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((e) => e.isIntersecting);
+        if (hit) setActive(cards.indexOf(hit.target));
+      },
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+    cards.forEach((card) => io.observe(card));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section id="what-to-expect" className="border-b border-gray-100 bg-white">
       <div className="mx-auto max-w-[90rem] px-6 xl:max-w-[min(90rem,80vw)]">
@@ -35,13 +56,22 @@ export default function Expect() {
           </p>
         </div>
 
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {OUTCOMES.map((title) => (
+        <ul ref={list} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {OUTCOMES.map((title, i) => (
             <li
               key={title}
-              className="lift flex min-h-[6rem] items-center rounded-3xl border border-gray-200 bg-white p-7 shadow-[0_6px_20px_-8px_rgba(23,26,16,0.14)] transition-all duration-300 sm:min-h-[8.5rem] sm:p-8"
+              onMouseEnter={() => setActive(i)}
+              className={`lift flex min-h-[6rem] items-center rounded-3xl border p-7 shadow-[0_6px_20px_-8px_rgba(23,26,16,0.14)] transition-all duration-300 sm:min-h-[8.5rem] sm:p-8 ${
+                active === i ? 'border-[#39471D] bg-[#39471D]' : 'border-gray-200 bg-white'
+              }`}
             >
-              <h3 className="max-w-[14ch] text-balance text-gray-900">{title}</h3>
+              <h3
+                className={`max-w-[14ch] text-balance transition-colors duration-300 ${
+                  active === i ? 'text-white' : 'text-gray-900'
+                }`}
+              >
+                {title}
+              </h3>
             </li>
           ))}
         </ul>
