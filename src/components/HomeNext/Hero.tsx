@@ -37,7 +37,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-col items-center px-6 text-center xl:max-w-[min(90rem,80vw)]">
         <h1
           className="hn-enter mb-8 max-w-[30ch] text-gray-900 text-balance"
-          style={{ fontSize: 'clamp(2.5rem, 4.45vw, 4.5rem)', lineHeight: '1.1', letterSpacing: '-0.025em' }}
+          style={{ fontSize: 'clamp(2.5rem, 4.45vw, 4.5rem)', lineHeight: '1.1' }}
         >
           <span className="block">Build Authority That Helps</span>{' '}
           <span className="mt-1 block text-[#39471D]">The Right Customers Choose You.</span>

@@ -3,6 +3,7 @@
 import React from 'react';
 import { Check, X } from 'lucide-react';
 import { SplitReveal } from '@/components/motion';
+import { BASE } from '@/lib/site';
 import Cta from './Cta';
 
 /**
@@ -67,6 +68,24 @@ export default function Comparison() {
           </div>
 
           <div className={`${PANEL} border-transparent bg-[#55672E]`}>
+            <img
+              src={`${BASE}/notebook-desk-light.webp`}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-cover"
+            />
+            {/* Only as much olive as the words need, and less of it where there
+                are none: the photograph stays light. */}
+            <div
+              aria-hidden
+              className="absolute inset-0 -z-10"
+              style={{
+                background:
+                  'linear-gradient(to right, rgba(74,90,40,.88) 0%, rgba(74,90,40,.76) 50%, rgba(74,90,40,.42) 100%)',
+              }}
+            />
             <h3 className="mb-4 text-2xl tracking-tight text-white">Thallo Authority Programs</h3>
             {ROWS.map(([, after]) => (
               <p

@@ -69,7 +69,7 @@ export default function HowItWorks({
   compact = false,
   cta,
   branchTo = 'step',
-  grow = 'scroll',
+  grow = 'leaves',
 }: {
   heading?: string;
   /** Left out entirely when null: the 1 November home has no paragraph here. */
@@ -85,10 +85,10 @@ export default function HowItWorks({
   /** Compact only. Where the last bloom lands: level with the last circle, or
    *  carried on to the foot of the column beside it. */
   branchTo?: 'step' | 'column';
-  /** `scroll` draws the branch as the page moves; `once` grows it whole, in a
-   *  couple of seconds, as the section arrives, so it is finished by the time
-   *  anyone starts reading. Fixed for the life of the component. */
-  grow?: 'scroll' | 'once';
+  /** When the branch, drawn as the page scrolls, is finished: as the section
+   *  `leaves`, or as it `arrives`, so the last bloom is open by the time the
+   *  steps are on screen. Fixed for the life of the component. */
+  grow?: 'leaves' | 'arrives';
 } = {}) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -206,19 +206,15 @@ export default function HowItWorks({
     });
 
     // ── Main scrubbed timeline ─────────────────────────────────────────────
-    const once = grow === 'once';
+    const early = grow === 'arrives';
     const tl = gsap.timeline({
-      scrollTrigger: once
-        ? { trigger: sectionRef.current, start: 'top 70%', once: true }
-        : {
-            trigger: sectionRef.current,
-            start: 'top 80%',
-            end: 'bottom 90%',
-            scrub: 1,
-          },
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: early ? 'top 95%' : 'top 80%',
+        end: early ? 'top 20%' : 'bottom 90%',
+        scrub: early ? 0.5 : 1,
+      },
     });
-    /* The same eleven beats, in 2.2 seconds. */
-    if (once) tl.timeScale(5);
 
     tl.to(stemRef.current, { strokeDashoffset: 0, ease: 'none', duration: 10 }, 0);
 
@@ -250,8 +246,8 @@ export default function HowItWorks({
     stepRefs.current.forEach((el) => {
       if (!el) return;
       ScrollTrigger.create({
-        trigger: once ? sectionRef.current : el,
-        start: once ? 'top 70%' : 'top 78%',
+        trigger: el,
+        start: early ? 'top 96%' : 'top 78%',
         onEnter:     () => { el.classList.add('opacity-100');    el.classList.remove('opacity-40'); },
         onLeaveBack: () => { el.classList.remove('opacity-100'); el.classList.add('opacity-40'); },
       });

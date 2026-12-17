@@ -3,16 +3,20 @@
 import React from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { SplitReveal } from '@/components/motion';
+import { BASE } from '@/lib/site';
 import Cta from './Cta';
 import type { ProgramId } from './ContactForm';
 
 /**
  * The three programs on the plan cards from /services/, taller than they are
- * wide; then the integrated one and the guarantee, as plain text.
+ * wide; then the integrated one as plain text, and the guarantee beside the free
+ * report.
  *
  * Each button scrolls to the form with its program already chosen.
  */
 type Program = { id: ProgramId; title: string; tagline: string; desc: string; items: string[] };
+
+const REPORT_URL = `${BASE}/thallo-ai/scan/`;
 
 const PROGRAMS: Program[] = [
   {
@@ -120,7 +124,7 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
         </div>
 
         {/* ── The three together, and the guarantee ──────────────────────
-            Words on the ground, not two more cards: the section already has
+            Words on the ground, not another card: the section already has
             three (16 December, "too much cards"). */}
         <div data-reveal className="mx-auto mt-16 flex max-w-[60ch] flex-col items-center text-center">
           <p className="mb-7 text-lg font-medium leading-relaxed text-gray-600 text-balance">
@@ -133,14 +137,37 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
           </Cta>
         </div>
 
-        <div data-reveal className="mx-auto mt-16 flex max-w-[68ch] flex-col items-center text-center">
-          <ShieldCheck className="mb-4 h-9 w-9 text-[#39471D]" strokeWidth={1.5} aria-hidden="true" />
-          <h3 className="mb-3 tracking-tight text-[#39471D]">Our 30-Day Walk-Away Guarantee</h3>
-          <p className="text-base font-medium leading-relaxed text-gray-500">
-            Our programs require a 3-month minimum commitment because authority takes time to build. But if after your
-            first 30 days you don&rsquo;t feel we&rsquo;ve truly captured your expertise, you can end the engagement, no
-            questions asked. Either way, you keep everything we&nbsp;create.
-          </p>
+        {/* Two boxes of one size: the guarantee, and the free report, which
+            is a giveaway and leaves in a couple of months (then the guarantee
+            can have the row). The report's own page does not exist yet, so its
+            button opens the free scan, the nearest thing that runs today. */}
+        <div data-reveal className="mx-auto mt-16 grid max-w-[76rem] grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-8">
+          <div className="flex flex-col items-start rounded-3xl border border-gray-300/80 p-7 sm:p-10">
+            <ShieldCheck className="mb-5 h-9 w-9 text-[#39471D]" strokeWidth={1.5} aria-hidden="true" />
+            <h3 className="mb-3 tracking-tight text-gray-900">Our 30-Day Walk-Away Guarantee</h3>
+            <p className="text-base font-medium leading-relaxed text-gray-500">
+              Our programs require a 3-month minimum commitment because authority takes time to build. But if after your
+              first 30 days you don&rsquo;t feel we&rsquo;ve truly captured your expertise, you can end the engagement,
+              no questions asked. Either way, you keep everything we&nbsp;create.
+            </p>
+          </div>
+
+          <div
+            id="free-audit"
+            className="flex scroll-mt-28 flex-col items-start rounded-3xl border border-[#39471D] bg-[#39471D] p-7 sm:p-10"
+          >
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#CBD0AC]">
+              Request Your Free Diagnostic
+            </p>
+            <h3 className="mb-3 tracking-tight text-white text-balance">See What AI Tells Your Buyers About You</h3>
+            <p className="mb-7 text-base font-medium leading-relaxed text-white/80">
+              We test real buying questions across ChatGPT, Perplexity, and Google AI, and show you how often
+              you&rsquo;re recommended next to your top&nbsp;competitors.
+            </p>
+            <Cta href={REPORT_URL} look="white" className="mt-auto w-full px-2! sm:w-auto sm:px-6!">
+              Get Your Free AI Visibility Report
+            </Cta>
+          </div>
         </div>
       </div>
     </section>

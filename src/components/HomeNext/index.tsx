@@ -11,10 +11,10 @@ import Cta from './Cta';
 import Hero from './Hero';
 import Comparison from './Comparison';
 import Programs from './Programs';
-import ReportStripe from './ReportStripe';
 import Expect from './Expect';
 import Insights from './Insights';
-import { heading } from './font';
+import { FONT_VARS } from './font';
+import FontSwitch from './FontSwitch';
 import ContactForm, { type ProgramId } from './ContactForm';
 import AvailabilityPop from './AvailabilityPop';
 import '@/styles/home-next.css';
@@ -29,8 +29,8 @@ import '@/styles/home-next.css';
  *   why Thallo      the playbook's two panels (PlaybookContrast)
  *   how it works    the branch (HowItWorks), three steps
  *   programs        the plan cards from /services/, then two plain notes
- *   report          a thin band: a giveaway, and not there to stay
- *   what to expect  six titles with a small mark each
+ *   report          a box beside the guarantee, in the same section (Programs)
+ *   what to expect  six titles on a growing branch
  *   insights        three text cards, fed by WordPress like the live blog's
  *   contact         the closing photograph panel (AuditCTA)
  *   questions       the accordion (HomeFaq)
@@ -92,7 +92,7 @@ export default function HomeNext() {
   };
 
   return (
-    <div className={`home-next-page flex min-h-screen flex-col bg-white ${heading.variable}`}>
+    <div className={`home-next-page flex min-h-screen flex-col bg-white ${FONT_VARS}`}>
       <Navbar />
       <main data-soft-headings className="home-next flex-grow">
         <Hero />
@@ -104,11 +104,10 @@ export default function HomeNext() {
           steps={STEPS}
           compact
           branchTo="column"
-          grow="once"
+          grow="arrives"
           cta={<Cta href="#contact">I&rsquo;m Ready for My First Interview</Cta>}
         />
         <Programs onStart={startWith} />
-        <ReportStripe />
         <Expect />
         <Insights />
         <AuditCTA
@@ -146,6 +145,7 @@ export default function HomeNext() {
       </main>
       <Footer />
       <AvailabilityPop />
+      <FontSwitch />
     </div>
   );
 }

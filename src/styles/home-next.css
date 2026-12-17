@@ -4,15 +4,32 @@
    changes. */
 
 /* ── Headings ─────────────────────────────────────────────────────────────
-   Newsreader, the draft's face (HomeNext/font.ts). Instrument Serif was too thin
-   and narrow to read comfortably, and nothing here is italic (16 December): the
-   second half of a title is told apart by its colour alone. */
+   Four faces on trial (HomeNext/font.ts, FontSwitch). Nothing here is italic
+   (16 December): the second half of a title is told apart by its colour. */
+.home-next-page {
+  --hn-face: var(--font-h1);
+  --hn-weight: 400;
+  --hn-track: -0.012em;
+}
+.home-next-page[data-letra='2'] {
+  --hn-face: var(--font-h2);
+}
+.home-next-page[data-letra='3'] {
+  --hn-face: var(--font-h3);
+  --hn-track: -0.035em;
+}
+.home-next-page[data-letra='4'] {
+  --hn-face: var(--font-h4);
+  --hn-weight: 500;
+  --hn-track: -0.025em;
+}
+
 .home-next :is(h1, h2, h3),
 .home-next :is(h1, h2, h3) span {
-  font-family: var(--font-heading), Georgia, serif;
-  font-weight: 500;
+  font-family: var(--hn-face), Georgia, serif;
+  font-weight: var(--hn-weight);
+  letter-spacing: var(--hn-track);
   font-style: normal;
-  font-optical-sizing: auto;
 }
 
 /* One scale for the page: h1 from the hero, h2 3rem, every h3 1.625rem whatever
@@ -26,10 +43,12 @@
   line-height: 1.25;
 }
 
-/* The report band's title: a notice, not a chapter. */
-.home-next h2.hn-small {
-  font-size: 1.75rem;
-  line-height: 1.2;
+/* The six outcomes: the titles are all the section has to say. */
+@media (min-width: 1024px) {
+  .home-next h3.hn-large {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
 }
 
 /* ── Air between sections ─────────────────────────────────────────────────
@@ -78,20 +97,6 @@
 @media (min-width: 1280px) {
   .home-next-page [class*='80vw'] {
     max-width: min(108rem, 92vw);
-  }
-}
-
-/* ── The outcome marks ────────────────────────────────────────────────────
-   Small, and only just moving: the titles under them are the point. */
-@media (prefers-reduced-motion: no-preference) {
-  .hn-breathe {
-    animation: hn-breathe 2.4s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes hn-breathe {
-  to {
-    transform: scale(1.14);
   }
 }
 
@@ -181,4 +186,9 @@
    top of the screen: it goes with it. */
 .home-next-page [class*='-translate-y-[150%]'] > * {
   box-shadow: none;
+}
+
+/* The branch between the outcomes is the hero's, held until it is on screen. */
+.hx:not([data-seen]) :is(.hb-stem, .hb-leaf) {
+  animation-play-state: paused;
 }
