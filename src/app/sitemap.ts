@@ -22,10 +22,7 @@ export const dynamic = 'force-static';
 const SOURCES = {
   home: [
     'src/app/page.tsx',
-    'src/components/HomeHero.tsx',
-    'src/components/HomeVideo.tsx',
-    'src/components/HomeDiagnostic.tsx',
-    'src/components/HomeApproach.tsx',
+    'src/components/HomeNext',
     'src/components/HowItWorks.tsx',
     'src/components/HomeIndustries.tsx',
     'src/components/HomeEngagements.tsx',

@@ -11,9 +11,10 @@ import type { NextConfig } from "next";
    as well. The two must always agree, so they are derived from one expression. */
 const basePath = process.env.DEPLOY_TARGET === "bluehost" ? "" : "/thallo-digital";
 
-/* The new headings, under review: every build but the real site's. */
-const review = process.env.DEPLOY_TARGET !== "bluehost";
-const reviewType = review ? "./src/review/on.ts" : "./src/review/off.ts";
+/* The new headings, launched 17 December: every build, the real site's too.
+   (`src/review/off.ts` is the way back.) */
+const review = false;
+const reviewType = "./src/review/on.ts";
 
 const nextConfig: NextConfig = {
   output: "export",
