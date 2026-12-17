@@ -20,6 +20,8 @@ export default function ConsentCheck({
   checked,
   onChange,
   onDark = false,
+  policy = 'privacy policy',
+  children,
 }: {
   id?: string;
   /* Controlled only where the surrounding button is not a form submit — the
@@ -33,6 +35,9 @@ export default function ConsentCheck({
      the text it applies to is a consent notice — the last thing that should be
      hard to read. */
   onDark?: boolean;
+  /* What is being agreed to, where a form words it its own way. */
+  children?: React.ReactNode;
+  policy?: string;
 }) {
   const controlled = typeof checked === 'boolean';
 
@@ -50,8 +55,13 @@ export default function ConsentCheck({
           purpose, no onward sharing, right to deletion — so it is tightened
           rather than trimmed. */}
       <span className={`text-[12px] font-medium leading-relaxed ${onDark ? 'text-[#E7ECD9]' : 'text-gray-500'}`}>
-        I agree Thallo may use these details to reply. We never sell or share
-        them, and you can ask us to delete them. See our{' '}
+        {children ?? (
+          <>
+            I agree Thallo may use these details to reply. We never sell or share them, and you can ask us to delete
+            them.
+          </>
+        )}{' '}
+        See our{' '}
         <a
           href={`${BASE}/privacy/`}
           target="_blank"
@@ -62,7 +72,7 @@ export default function ConsentCheck({
           onClick={(e) => e.stopPropagation()}
           className={`underline underline-offset-2 ${onDark ? 'hover:text-white' : 'hover:text-[#39471D]'}`}
         >
-          privacy policy
+          {policy}
         </a>
         .
       </span>

@@ -15,12 +15,12 @@ import Cta from './Cta';
  * service pages.
  */
 const OUTCOMES = [
-  'Recommended by AI Tools',
-  'Found for High-\u2060Intent Searches',
-  'Leaders Recognized as Experts',
-  'Cited by Sources Buyers Trust',
-  'Warmer Sales Conversations',
-  'Clear Visibility Into Progress',
+  'Your Business Showing Up in AI Answers',
+  'The Right Buyers Finding Your Services',
+  'Your Experts Becoming Recognized Voices',
+  'Your Expertise Cited by Trusted Sources',
+  'Better-Informed Prospects Reaching Out',
+  'Your Team Seeing the Work and Progress',
 ];
 
 export default function Expect() {
@@ -48,11 +48,11 @@ export default function Expect() {
           <SplitReveal
             as="h2"
             className="mb-6 font-sans text-4xl tracking-tight text-gray-900 text-balance sm:text-5xl"
-            html='What Can You <span class="text-[#39471D]">Expect?</span>'
+            html='What Stronger Authority <span class="block text-[#39471D]">Means for Your Business</span>'
           />
           <p className="mx-auto max-w-[56ch] text-base font-medium leading-relaxed text-gray-500">
-            When your expertise is visible in the right places, the results show up where your buyers
-            make&nbsp;decisions.
+            Stronger authority helps the right buyers find your business, understand your value and feel confident getting
+            in&nbsp;touch.
           </p>
         </div>
 
@@ -66,7 +66,7 @@ export default function Expect() {
               }`}
             >
               <h3
-                className={`max-w-[14ch] text-balance transition-colors duration-300 ${
+                className={`max-w-[20ch] text-balance transition-colors duration-300 ${
                   active === i ? 'text-white' : 'text-gray-900'
                 }`}
               >

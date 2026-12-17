@@ -7,7 +7,7 @@ import { BASE } from '@/lib/site';
 import Cta from './Cta';
 
 /**
- * Other agencies against Thallo: the playbook's frame (PlaybookContrast) with
+ * What hides the expertise against what Thallo does with it: the playbook's frame (PlaybookContrast) with
  * the new rows. A cross and a tick, as in the
  * draft, in a brick red and a pale olive that sit with the palette (16 December:
  * they say it faster than the brand's own marks did).
@@ -15,20 +15,19 @@ import Cta from './Cta';
  * From lg the rows are shared by both panels, so each pair reads across even
  * when one side wraps and the other does not.
  */
-/* \u2060 after a hyphen keeps the two halves on one line. */
 const ROWS: [string, string][] = [
+  ['Generic content that sounds like everyone else', 'Original insights and perspectives drawn from your experts'],
   [
-    'Generic articles written by AI or junior generalists',
-    'Original insights, data, and frameworks drawn from your experts',
+    'Broad claims without examples or evidence',
+    'Focused research and practical examples that give buyers reasons to trust you',
   ],
   [
-    'Content nobody cites because it adds nothing new',
-    'Citable content that AI tools, journalists, and buyers can reference',
+    'Your experts writing drafts and briefing every piece',
+    'Expert interviews turned into finished content, with research, writing and editing taken care of',
   ],
-  ['Endless review rounds for your team', 'One structured 60-\u2060minute interview a month'],
   [
-    'Press releases that never get picked up',
-    'Placements in the third-\u2060party sources buyers and AI tools rely on',
+    'Content published without a distribution plan',
+    'Search and AI optimization, supported by targeted distribution and outreach',
   ],
 ];
 
@@ -40,22 +39,21 @@ export default function Comparison() {
     <section id="why-thallo" className="border-b border-gray-100 bg-[#F7F8F9] py-24 2xl:py-28">
       <div className="mx-auto max-w-[90rem] px-6 xl:max-w-[min(90rem,80vw)]">
         <div className="mx-auto mb-12 max-w-[60rem] text-center">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-[#55672E]">How Buyers Choose Today</p>
           <SplitReveal
             as="h2"
             className="mb-6 font-sans text-4xl leading-[1.08] tracking-tight text-gray-900 text-balance sm:text-5xl"
-            html='Buyers Trust Real Expertise, <span class="lg:block text-[#39471D]">and That’s What Gets You Recommended.</span>'
+            html='Your Expertise Is Your Advantage <span class="lg:block text-[#39471D]">in Search and&nbsp;AI</span>'
           />
           <p className="mx-auto max-w-[68ch] text-base font-medium leading-relaxed text-gray-500">
-            Today, buyers research across search engines, AI tools, and other platforms they already trust. But before
-            they reach out, they want to see real expertise from your team, backed by trusted{' '}
-            <span className="whitespace-nowrap">third-party sources.</span>
+            When buyers compare providers, they look for clear explanations, relevant examples and evidence they can
+            trust. We draw those from your experts, then develop and distribute the content across the channels most
+            relevant to your&nbsp;business.
           </p>
         </div>
 
         <div data-reveal className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:grid-rows-[repeat(5,auto)] lg:gap-x-5 lg:gap-y-0">
           <div className={`${PANEL} border-gray-200/80 bg-white`}>
-            <h3 className="mb-4 text-2xl tracking-tight text-gray-900">Other Agencies</h3>
+            <h3 className="mb-4 text-2xl tracking-tight text-gray-900">What Keeps Your Expertise Hidden</h3>
             {ROWS.map(([before]) => (
               <p
                 key={before}
@@ -86,7 +84,7 @@ export default function Comparison() {
                   'linear-gradient(to right, rgba(74,90,40,.88) 0%, rgba(74,90,40,.76) 50%, rgba(74,90,40,.42) 100%)',
               }}
             />
-            <h3 className="mb-4 text-2xl tracking-tight text-white">Thallo Authority Programs</h3>
+            <h3 className="mb-4 text-2xl tracking-tight text-white">What You Get With Thallo</h3>
             {ROWS.map(([, after]) => (
               <p
                 key={after}
@@ -100,7 +98,7 @@ export default function Comparison() {
         </div>
 
         <div className="mt-12 flex justify-center">
-          <Cta href="#free-audit">Show Me Where I Stand</Cta>
+          <Cta href="#how-it-works">See How We Work</Cta>
         </div>
       </div>
     </section>

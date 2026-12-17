@@ -29,7 +29,7 @@ import '@/styles/home-next.css';
  *   how it works    the branch (HowItWorks), three steps
  *   programs        the plan cards from /services/, then two plain notes
  *   report          a box beside the guarantee, in the same section (Programs)
- *   what to expect  six titles on a growing branch
+ *   what to expect  six titles, one card always olive
  *   insights        three text cards, fed by WordPress like the live blog's
  *   contact         the closing photograph panel (AuditCTA)
  *   questions       the accordion (HomeFaq)
@@ -38,22 +38,25 @@ import '@/styles/home-next.css';
  * The draft's "placeholder cards" note is an instruction, not copy, so it is
  * not on the page.
  *
+ * The boss rewrote every section under the hero on 17 December; her text is
+ * the one to follow now, not the first draft.
+ *
  * Second review (16 December): the words lead. No italics, a sturdier serif,
  * and whatever drew the eye away from the text went or got smaller.
  */
 
 const STEPS: HowItWorksStep[] = [
   {
-    title: 'Prepare & Interview',
-    body: 'We study the questions your buyers really ask, then interview your experts for one focused hour. There’s no homework or outline needed on your side.',
+    title: 'Research & Interview',
+    body: 'We study the questions your buyers really ask and prepare a focused interview to capture your experts’ insights, examples and perspectives.',
   },
   {
     title: 'Build Multi-Channel Assets',
-    body: 'Our strategists and editors turn that expertise into content for your website, your leaders’ channels, and the third-party sources your buyers trust, all built for human buyers and AI engines.',
+    body: 'We complement your team’s insights with focused research to create original content optimized for the audience and channels most relevant to your business.',
   },
   {
     title: 'Distribute & Track Results',
-    body: 'We publish and distribute every piece, then track your Share of Answer across search, AI tools, and industry media. Those insights shape the next cycle, so your authority keeps compounding.',
+    body: 'We publish and distribute. Then track search visibility, your Share of Answer in AI responses and website inquiries. Those findings, alongside your feedback on lead quality, guide the next month’s priorities.',
   },
 ];
 
@@ -98,13 +101,13 @@ export default function HomeNext() {
         <Comparison />
         <HowItWorks
           id="how-it-works"
-          heading='One Hour From Your Team. <span class="block text-[#39471D]">A Full Month of Market Authority.</span>'
-          intro="Your team brings the expertise, and we take care of everything else, from research and writing to optimization and distribution."
+          heading='One Hour With Your Experts. <span class="block text-[#39471D]">A Month of Content and Outreach.</span>'
+          intro="Your team shares its expertise and reviews the content for accuracy, while we handle research, writing, editing, optimization and distribution."
           steps={STEPS}
           compact
           branchTo="column"
           grow="arrives"
-          cta={<Cta href="#contact">I&rsquo;m Ready for My First Interview</Cta>}
+          cta={<Cta href="#programs">Explore Our Programs</Cta>}
         />
         <Programs onStart={startWith} />
         <Expect />
@@ -114,11 +117,11 @@ export default function HomeNext() {
           headingSlot={
             <SplitReveal
               as="h2"
-              className="mb-6 whitespace-nowrap font-sans text-[clamp(1.7rem,8.2vw,3.5rem)] tracking-tight text-white lg:text-[2.3rem] xl:text-[min(3.9vw,3.9rem)]"
-              html='Tell Us Where <span class="block text-[#CBD0AC]">You Want to Grow</span>'
+              className="mb-6 font-sans text-4xl tracking-tight text-white text-balance sm:text-5xl lg:text-4xl xl:text-5xl"
+              html='Let’s Get Your Business <span class="block text-[#CBD0AC]">in Front of the Right&nbsp;Buyers</span>'
             />
           }
-          copy="We’ll look at where your company stands today and recommend the program that will move you forward fastest."
+          copy="Tell us who you want to reach and what you want to be known for. We’ll discuss what’s holding your visibility back, where to focus first and which Thallo program makes sense for your business."
           actions={false}
           form={<ContactForm program={program} onProgram={setProgram} />}
         />

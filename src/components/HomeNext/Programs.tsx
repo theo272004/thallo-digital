@@ -25,11 +25,14 @@ const PROGRAMS: Program[] = [
     tagline: 'Get Found When Buyers Search and Ask AI',
     desc: 'For companies that want to appear when buyers search services, compare vendors, or ask AI tools for recommendations.',
     items: [
-      'SEO & AEO Strategy',
+      'Buyer-Focused SEO & AEO Strategy',
       'High-Intent Authority Pages',
-      'Blog Articles & Content Refreshes',
-      'Technical SEO & Link Building',
-      'AI Visibility Tracking',
+      'Expert-Led Content',
+      'Original Research & Industry Insights',
+      'Search & AI Content Refreshes',
+      'Technical SEO & Conversion Improvements',
+      'Targeted Link Building & Citation Outreach',
+      'AI Visibility & Competitor Tracking',
     ],
   },
   {
@@ -38,11 +41,13 @@ const PROGRAMS: Program[] = [
     tagline: 'Grow Your Experts’ Visibility and Influence',
     desc: 'For companies that want their leaders and experts recognized for their insights. We turn their ideas into content and distribute them.',
     items: [
-      'LinkedIn Ghostwriting & Management',
-      'Social Posts & Short Video Clips',
-      'Expert Articles & Deep Essays',
-      'Original Research Reports',
-      'Podcast & Speaking Opportunities',
+      'Authority-Focused LinkedIn Profiles',
+      'Expert-Led LinkedIn Ghostwriting',
+      'LinkedIn Management & Engagement',
+      'Short Expert Video Clips',
+      'Thought Leadership Articles & Research Reports',
+      'Targeted Podcast Outreach',
+      'Industry Speaking Outreach',
     ],
   },
   {
@@ -51,11 +56,13 @@ const PROGRAMS: Program[] = [
     tagline: 'Build Credibility Beyond Your Own Channels',
     desc: 'For companies looking to strengthen their presence in the third-party sources buyers consult and AI tools cite most.',
     items: [
-      'Bylined Articles & Press Releases',
-      'Targeted Media Outreach',
-      'Brand Mentions & Link Building',
+      'Expert Bylines & Commentary',
+      'Newsworthy Press Releases',
+      'Targeted Industry Media Outreach',
+      'Relevant Brand Mentions',
+      'Authority-Building Backlinks',
       'Industry Listings & Directories',
-      'AI Citation & Mention Monitoring',
+      'AI Citation & Brand Mention Tracking',
     ],
   },
 ];
@@ -71,8 +78,7 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
             html='Our <span class="text-[#39471D]">Authority Programs</span>'
           />
           <p className="mx-auto max-w-[56ch] text-base font-medium leading-relaxed text-gray-500">
-            Start with the bottleneck holding your growth back, or combine programs to build authority across every
-            channel.
+            Choose the program that fits your goals, or bring all three together through The Authority&nbsp;System.
           </p>
         </div>
 
@@ -84,7 +90,7 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
           {PROGRAMS.map((p) => (
             <div key={p.id} data-reveal className="lg:row-span-5 lg:grid lg:grid-rows-subgrid">
               <article className="lift flex flex-col rounded-3xl border border-gray-200 bg-white p-7 sm:p-9 shadow-[0_6px_20px_-8px_rgba(23,26,16,0.14)] transition-all duration-300 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-0">
-                <h3 className="mb-1.5 text-2xl tracking-tight text-gray-900">{p.title}</h3>
+                <h3 className="mb-2 text-2xl tracking-tight text-gray-900">{p.title}</h3>
                 <p className="mb-5 text-base font-semibold leading-snug tracking-tight text-[#39471D] text-balance!">
                   {p.tagline}
                 </p>
@@ -129,11 +135,11 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
         <div data-reveal className="mx-auto mt-16 flex max-w-[60ch] flex-col items-center text-center">
           <p className="mb-7 text-base font-medium leading-relaxed text-gray-600 text-balance">
             <strong className="font-semibold text-gray-900">Looking for full-funnel authority?</strong>{' '}
-            Ask about The Authority Engine, our integrated program that combines SEO&nbsp;&amp;&nbsp;AEO, Expert Voice, and
+            Ask about The Authority System, our integrated program that combines SEO&nbsp;&amp;&nbsp;AEO, Expert Voice, and
             External&nbsp;Signals.
           </p>
-          <Cta href="#contact" onClick={() => onStart('authority-engine')}>
-            I&rsquo;m Interested in the Full Engine
+          <Cta href="#contact" onClick={() => onStart('authority-system')}>
+            I&rsquo;m Interested in the Full System
           </Cta>
         </div>
 
@@ -146,10 +152,19 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
             <ShieldCheck className="mb-5 h-9 w-9 text-[#39471D]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="mb-3 tracking-tight text-gray-900">Our 30-Day Walk-Away Guarantee</h3>
             <p className="text-base font-medium leading-relaxed text-gray-500">
-              Our programs require a 3-month minimum commitment because authority takes time to build. But if after your
-              first 30 days you don&rsquo;t feel we&rsquo;ve truly captured your expertise, you can end the engagement,
-              no questions asked. Either way, you keep everything we&nbsp;create.
+              Our programs start with a three-month commitment because authority takes time to build. But if you
+              don&rsquo;t feel we&rsquo;ve truly captured your expertise within your first 30 days, you can walk away, no
+              questions asked, with no fees for the remaining two months. Either way, you keep everything we&rsquo;ve
+              created for&nbsp;you.
             </p>
+            {/* The guarantee has no terms of its own yet. Until it does, this
+                opens the page that covers cancelling and refunds. */}
+            <a
+              href={`${BASE}/refund-policy/`}
+              className="mt-5 text-sm font-semibold text-[#39471D] underline underline-offset-4 hover:text-[#55672E]"
+            >
+              View Guarantee Terms
+            </a>
           </div>
 
           <div

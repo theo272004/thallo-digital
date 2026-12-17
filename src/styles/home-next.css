@@ -23,6 +23,13 @@
 .home-next h3 {
   font-size: 1.5rem;
   line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* The names of the programs stand out from the rest of their card. */
+.home-next #programs article h3 {
+  font-size: 2rem;
+  line-height: 1.15;
 }
 
 .home-next :is(#how-it-works, #blog) h3 {

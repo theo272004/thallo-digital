@@ -21,14 +21,14 @@ import { ENQUIRY_ENDPOINT, sendEnquiry } from '@/lib/scan/enquiry';
  */
 const INBOX = 'contact@thallodigital.com';
 
-export type ProgramId = 'seo-aeo' | 'expert-voice' | 'external-signals' | 'authority-engine' | 'not-sure';
+export type ProgramId = 'seo-aeo' | 'expert-voice' | 'external-signals' | 'authority-system' | 'not-sure';
 
 const PROGRAMS: { value: ProgramId | ''; label: string }[] = [
   { value: '', label: 'Select a program' },
   { value: 'seo-aeo', label: 'SEO & AEO' },
   { value: 'expert-voice', label: 'Expert Voice' },
   { value: 'external-signals', label: 'External Signals' },
-  { value: 'authority-engine', label: 'The Authority Engine' },
+  { value: 'authority-system', label: 'The Authority System' },
   { value: 'not-sure', label: 'Not sure yet' },
 ];
 
@@ -201,7 +201,9 @@ export default function ContactForm({
       <input type="text" name="referrer_url" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
       <div className="mb-4">
-        <ConsentCheck id="hn-consent" />
+        <ConsentCheck id="hn-consent" policy="Privacy Policy">
+          I agree to be contacted by Thallo about my inquiry.
+        </ConsentCheck>
       </div>
 
       <button
@@ -213,7 +215,7 @@ export default function ContactForm({
           'Sending…'
         ) : (
           <>
-            I&rsquo;m Ready to Get Started <ArrowUpRight className="text-xs" />
+            Get My Program Recommendation <ArrowUpRight className="text-xs" />
           </>
         )}
       </button>
