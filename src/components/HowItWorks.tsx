@@ -210,9 +210,19 @@ export default function HowItWorks({
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
-        start: early ? 'top 95%' : 'top 80%',
-        end: early ? 'top 20%' : 'bottom 90%',
-        scrub: early ? 0.5 : 1,
+        start: early ? 'top 62%' : 'top 80%',
+        /* Early: done as the foot of the branch comes on screen. It has to
+           start late enough for its tip to stay above the fold, or it grows
+           out of sight and looks like it was always there (17 December). */
+        end: early
+          ? () => {
+              const screen = window.innerHeight;
+              const foot = screen - (branchRef.current?.offsetHeight ?? screen);
+              return `+=${Math.max(screen * 0.62 - Math.max(foot, screen * 0.06), screen * 0.2)}`;
+            }
+          : 'bottom 90%',
+        invalidateOnRefresh: early,
+        scrub: 1,
       },
     });
 
