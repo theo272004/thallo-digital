@@ -21,14 +21,14 @@ import { ENQUIRY_ENDPOINT, sendEnquiry } from '@/lib/scan/enquiry';
  */
 const INBOX = 'contact@thallodigital.com';
 
-export type ProgramId = 'seo-aeo' | 'expert-voice' | 'external-signals' | 'authority-engine' | 'not-sure';
+export type ProgramId = 'seo-aeo' | 'expert-voice' | 'external-signals' | 'authority-system' | 'not-sure';
 
 const PROGRAMS: { value: ProgramId | ''; label: string }[] = [
   { value: '', label: 'Select a program' },
   { value: 'seo-aeo', label: 'SEO & AEO' },
   { value: 'expert-voice', label: 'Expert Voice' },
   { value: 'external-signals', label: 'External Signals' },
-  { value: 'authority-engine', label: 'The Authority Engine' },
+  { value: 'authority-system', label: 'The Authority System' },
   { value: 'not-sure', label: 'Not sure yet' },
 ];
 

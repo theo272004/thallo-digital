@@ -77,7 +77,7 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
             html='Our <span class="text-[#39471D]">Authority Programs</span>'
           />
           <p className="text-balance text-base font-medium leading-relaxed text-gray-500 lg:whitespace-nowrap">
-            Choose the program that fits your goals, or turn on all three together with the Authority&nbsp;Engine.
+            Choose the program that fits your goals, or bring all three together through The Authority&nbsp;System.
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#CBD0AC]">
               Looking for full-funnel authority?
             </p>
-            <h3 className="mb-3 tracking-tight text-white">Turn on the Authority Engine</h3>
+            <h3 className="mb-3 tracking-tight text-white">Turn on The Authority System</h3>
             <p className="max-w-[60ch] text-base font-medium leading-relaxed text-white/85 text-balance">
               All three programs working as one. One hour a month with your experts becomes a month of content,
               distribution and outreach, run by a small team that stays close to&nbsp;you.
@@ -149,7 +149,7 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
           </div>
           <div className="flex shrink-0 flex-col gap-3 lg:w-72">
             <Cta href={`${BASE}/services/`} look="white" arrow={false}>
-              See how the engine works
+              See how the system works
             </Cta>
             <Cta href={REPORT_URL} look="ghost" arrow={false}>
               Get your AI visibility snapshot
