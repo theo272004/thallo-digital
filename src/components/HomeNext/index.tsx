@@ -27,8 +27,7 @@ import '@/styles/home-next.css';
  *   hero            the current hero, centred, with the industries ticker
  *   why Thallo      the playbook's two panels (PlaybookContrast)
  *   how it works    the branch (HowItWorks), three steps
- *   programs        the plan cards from /services/, then two plain notes
- *   report          a box beside the guarantee, in the same section (Programs)
+ *   programs        the plan cards from /services/, then the three together
  *   what to expect  six titles, one card always olive
  *   insights        three text cards, fed by WordPress like the live blog's
  *   contact         the closing photograph panel (AuditCTA)
@@ -107,7 +106,7 @@ export default function HomeNext() {
           compact
           branchTo="column"
           grow="arrives"
-          cta={<Cta href="#programs">Explore Our Programs</Cta>}
+          cta={<Cta href="#programs-top">Explore Our Programs</Cta>}
         />
         <Programs onStart={startWith} />
         <Expect />

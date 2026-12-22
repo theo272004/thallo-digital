@@ -6,6 +6,7 @@ import IndustryTicker from '@/components/ui/IndustryTicker';
 import BackgroundGrid from '@/components/Hero/BackgroundGrid';
 import HeroBranches from './HeroBranches';
 import { Magnetic, scrollToEl } from '@/components/motion';
+import { BASE } from '@/lib/site';
 
 /**
  * The current hero (HomeHero) with the new lede, the new pair of buttons and
@@ -15,8 +16,9 @@ import { Magnetic, scrollToEl } from '@/components/motion';
  * It opens empty and comes in by whole pieces, title first (`hn-enter`, in
  * styles/home-next.css). CSS, so nothing shows and then hides as it hydrates.
  *
- * Both buttons are meant for pages that do not exist yet. Until they do, each
- * goes to the section of this page that covers the same thing.
+ * Both buttons are meant for pages that do not exist yet. Until they do, the
+ * report opens the free scan and the programs scroll to their section, title at
+ * the top so the cards under it fit on the screen.
  */
 const INDUSTRIES = ['Fintech', 'Healthcare', 'Legal', 'Tech & Software', 'Professional Services'];
 
@@ -51,8 +53,7 @@ export default function Hero() {
         <div className="hn-enter flex flex-wrap items-center justify-center gap-4">
           <Magnetic>
             <a
-              href="#free-audit"
-              onClick={go('#free-audit')}
+              href={`${BASE}/thallo-ai/scan/`}
               className={`${BUTTON} border-[#39471D] bg-[#39471D] text-white shadow-sm shadow-[#55672E]/10 hover:border-[#55672E] hover:bg-[#55672E]`}
             >
               Get Your Free AI Visibility Report
@@ -60,8 +61,8 @@ export default function Hero() {
             </a>
           </Magnetic>
           <a
-            href="#programs"
-            onClick={go('#programs')}
+            href="#programs-top"
+            onClick={go('#programs-top')}
             className={`${BUTTON} border-gray-200 bg-white text-gray-800 hover:border-gray-400`}
           >
             Explore Our Programs

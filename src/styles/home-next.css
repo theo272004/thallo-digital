@@ -27,7 +27,7 @@
 }
 
 /* The names of the programs stand out from the rest of their card. */
-.home-next #programs article h3 {
+.home-next #programs h3 {
   font-size: 2rem;
   line-height: 1.15;
 }
