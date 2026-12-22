@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from 'react';
 import Lenis from 'lenis';
-import { gsap, ScrollTrigger, prefersReducedMotion, isTouch } from '@/lib/gsap';
+import { gsap, ScrollTrigger, prefersReducedMotion, isTouch, endBoot } from '@/lib/gsap';
 
 // Module-level instance so nav/anchor helpers can drive it, with a native
 // fallback when smooth scroll is disabled (reduced-motion / touch).
@@ -24,6 +24,10 @@ export function scrollToEl(target: string | HTMLElement, offset = -80): void {
 
 export default function SmoothScrollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
+    // Every entrance of the first load has decided by now (layout effects run
+    // before this one); from here on they animate as usual. See paintedOnLoad.
+    endBoot();
+
     // Respect reduced-motion; keep native momentum on touch.
     if (prefersReducedMotion() || isTouch()) return;
 

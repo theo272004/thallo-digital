@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, type ElementType, type ReactNode, type CSSProperties } from 'react';
-import { gsap, useGSAP, EASE, DUR, STAGGER, prefersReducedMotion, whenPassed } from '@/lib/gsap';
+import { gsap, useGSAP, EASE, DUR, STAGGER, prefersReducedMotion, whenPassed, paintedOnLoad } from '@/lib/gsap';
 
 type Props = {
   as?: ElementType;
@@ -29,6 +29,7 @@ export function Reveal({ as: Tag = 'div', stagger = false, y = 28, delay = 0, cl
         gsap.set(targets, { autoAlpha: 1, y: 0 });
         return;
       }
+      if (paintedOnLoad(el)) return; // already seen: stays as it is
       const tween = gsap.fromTo(
         targets,
         { autoAlpha: 0, y },

@@ -6,7 +6,7 @@ import SpinFlower from '@/components/ui/SpinFlower';
 import FaqList from '@/components/ui/FaqList';
 import AuditCTA from '@/components/AuditCTA';
 import { Magnetic, Reveal, SplitReveal, Counter } from '@/components/motion';
-import { gsap, useGSAP, ScrollTrigger, EASE, prefersReducedMotion } from '@/lib/gsap';
+import { gsap, useGSAP, ScrollTrigger, EASE, prefersReducedMotion, paintedOnLoad } from '@/lib/gsap';
 import { BASE } from '@/lib/site';
 
 /**
@@ -194,6 +194,23 @@ function SerpCard() {
         return;
       }
 
+      // Painted finished before the scripts arrived: wiping it to replay would
+      // blink the card on load. It is read as it is and then leaves the way
+      // every scene leaves, and the loop carries on from the next one.
+      if (scene === 0 && paintedOnLoad(el)) {
+        const hold = gsap.timeline({ delay: 3.6 });
+        hold
+          .to(el.querySelectorAll('[data-fade]'), { autoAlpha: 0, duration: 0.45, stagger: 0.03 })
+          .call(() => setScene(1 % SCENES.length));
+        const st = ScrollTrigger.create({
+          trigger: el,
+          start: 'top bottom',
+          end: 'bottom top',
+          onToggle: (self) => (self.isActive ? hold.resume() : hold.pause()),
+        });
+        return () => st.kill();
+      }
+
       const you = el.querySelector<HTMLElement>('[data-row="you"]')!;
       const others = gsap.utils.toArray<HTMLElement>('[data-row="other"]', el);
       const gap = 10;
@@ -341,7 +358,7 @@ function Steps() {
       );
 
       steps.forEach((step) => {
-        gsap.from(step.querySelectorAll('[data-step-part]'), {
+        if (!paintedOnLoad(step)) gsap.from(step.querySelectorAll('[data-step-part]'), {
           autoAlpha: 0,
           y: 18,
           duration: 0.8,
@@ -396,7 +413,7 @@ function Stack() {
 
   useGSAP(
     () => {
-      if (prefersReducedMotion()) return;
+      if (prefersReducedMotion() || paintedOnLoad(root.current!)) return;
       const layers = gsap.utils.toArray<HTMLElement>('[data-layer]', root.current).reverse();
       gsap.from(layers, {
         autoAlpha: 0,
@@ -455,7 +472,7 @@ export default function SeoLanding() {
 
   useGSAP(
     () => {
-      if (prefersReducedMotion()) return;
+      if (prefersReducedMotion() || paintedOnLoad(heroCopy.current!)) return;
       gsap.from('[data-hero-in]', { autoAlpha: 0, y: 22, duration: 1, ease: EASE.out, stagger: 0.1, delay: 0.35 });
     },
     { scope: heroCopy }

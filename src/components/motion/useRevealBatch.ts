@@ -1,6 +1,6 @@
 'use client';
 
-import { gsap, useGSAP, ScrollTrigger, EASE, DUR, STAGGER, prefersReducedMotion } from '@/lib/gsap';
+import { gsap, useGSAP, ScrollTrigger, EASE, DUR, STAGGER, prefersReducedMotion, paintedOnLoad } from '@/lib/gsap';
 
 /**
  * Batches every [data-reveal] element on the page into a staggered fade+rise,
@@ -12,13 +12,17 @@ import { gsap, useGSAP, ScrollTrigger, EASE, DUR, STAGGER, prefersReducedMotion 
 export function useRevealBatch(dep?: unknown) {
   useGSAP(
     () => {
-      const items = gsap.utils.toArray<HTMLElement>('[data-reveal]');
-      if (!items.length) return;
+      const all = gsap.utils.toArray<HTMLElement>('[data-reveal]');
+      if (!all.length) return;
 
       if (prefersReducedMotion()) {
-        gsap.set(items, { autoAlpha: 1, y: 0 });
+        gsap.set(all, { autoAlpha: 1, y: 0 });
         return;
       }
+
+      // What the visitor is already looking at stays put (see paintedOnLoad).
+      const items = all.filter((el) => !paintedOnLoad(el));
+      if (!items.length) return;
 
       // Pre-hide so items don't flash before their batch fires.
       gsap.set(items, { autoAlpha: 0, y: (_, el: HTMLElement) => (el.dataset.reveal === 'fade' ? 0 : 26) });

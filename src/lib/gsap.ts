@@ -49,6 +49,35 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
+ * The page the visitor already saw stays the page they see.
+ *
+ * The HTML arrives finished and the browser paints it; the scripts land a
+ * moment later. An entrance that starts by hiding its element (a fade, a rise,
+ * a heading split into masked lines) would, at that moment, take away a block
+ * the visitor is already reading and bring it back animated. On a reload in
+ * the middle of the page that is a whole section blinking out and rising
+ * again — the "cambiazo" Sara saw on 21 December.
+ *
+ * So, while the page is first waking up, an element that is on screen in a
+ * page the browser has already painted is left exactly as it is. Below the
+ * fold nothing has been seen yet, and the entrances run as before. After the
+ * first load (client navigation, a view swap) this always says no.
+ */
+let booting = typeof window !== 'undefined';
+
+/** Called once the first hydration has run (SmoothScrollProvider). */
+export function endBoot(): void {
+  booting = false;
+}
+
+export function paintedOnLoad(el: Element): boolean {
+  if (!booting || typeof performance === 'undefined') return false;
+  if (!performance.getEntriesByType('paint').some((e) => e.name === 'first-contentful-paint')) return false;
+  const r = el.getBoundingClientRect();
+  return r.bottom > 0 && r.top < window.innerHeight;
+}
+
+/**
  * Runs `play` once the reader is level with `el` or past it, however they got
  * there.
  *

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, type ElementType, type CSSProperties } from 'react';
-import { gsap, useGSAP, SplitText, EASE, prefersReducedMotion, whenPassed } from '@/lib/gsap';
+import { gsap, useGSAP, SplitText, EASE, prefersReducedMotion, whenPassed, paintedOnLoad } from '@/lib/gsap';
 
 type Props = {
   as?: ElementType;
@@ -29,6 +29,7 @@ export function SplitReveal({ as: Tag = 'h2', html, scroll = true, fade = true, 
     () => {
       const el = ref.current!;
       if (prefersReducedMotion()) return; // stays visible
+      if (paintedOnLoad(el)) return; // already seen: no split, no re-entrance
 
       if (el.closest('[data-soft-headings]')) {
         const soft = gsap.from(el, {
