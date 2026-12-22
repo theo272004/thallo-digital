@@ -70,13 +70,13 @@ export default function Programs({ onStart }: { onStart: (id: ProgramId) => void
   return (
     <section id="programs" className="border-b border-gray-100 bg-[#F7F8F9] py-24 2xl:py-28">
       <div id="programs-top" className="scroll-mt-20 mx-auto max-w-[90rem] px-6 xl:max-w-[min(90rem,80vw)]">
-        <div className="mx-auto mb-9 max-w-3xl text-center">
+        <div className="mb-9 text-center">
           <SplitReveal
             as="h2"
             className="mb-4 font-sans text-4xl leading-[1.05] tracking-tight text-gray-900 text-balance sm:text-5xl"
             html='Our <span class="text-[#39471D]">Authority Programs</span>'
           />
-          <p className="mx-auto max-w-[64ch] text-balance text-base font-medium leading-relaxed text-gray-500">
+          <p className="text-balance text-base font-medium leading-relaxed text-gray-500 lg:whitespace-nowrap">
             Choose the program that fits your goals, or turn on all three together with the Authority&nbsp;Engine.
           </p>
         </div>
